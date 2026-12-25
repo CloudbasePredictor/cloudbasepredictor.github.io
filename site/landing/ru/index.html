@@ -35,8 +35,10 @@
 <meta name="twitter:image:alt" content="Cloudbase Predictor: термики, база облаков, ветер и зондирования для пилотов парапланов и планёров">
 <link rel="stylesheet" href="../landing.css">
 <script>
-// Language: ?lang= wins and is remembered; otherwise the English page follows a remembered
-// choice or the browser languages. The pages themselves work without this script.
+// Language: ?lang= (set by the switcher links) wins and is remembered. Only the English page at
+// /landing/ redirects, to the remembered choice or else to the first of the browser languages that
+// has a page; /landing/ru/ and /landing/de/ never redirect. The #hash is kept. Without JavaScript
+// every page and link still works.
 (function () {
   var langs = ["en", "ru", "de"], here = "ru", root = "../", key = "cbp-landing-lang";
   function page(l) { return root + (l === "en" ? "" : l + "/") + location.hash; }
@@ -49,11 +51,11 @@
     return;
   }
   if (here !== "en") return;
-  var wanted = kept;
+  var wanted = langs.indexOf(kept) >= 0 ? kept : null;
   if (!wanted) {
     var list = navigator.languages || [navigator.language || "en"];
     for (var i = 0; i < list.length; i++) {
-      var code = String(list[i]).slice(0, 2).toLowerCase();
+      var code = String(list[i]).toLowerCase().split("-")[0];
       if (langs.indexOf(code) >= 0) { wanted = code; break; }
     }
   }
@@ -64,7 +66,7 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top" aria-label="Cloudbase Predictor"><img src="../img/icon-96.png" width="34" height="34" alt=""><span class="name">Cloudbase Predictor</span></a>
-  <nav aria-label="Разделы">
+  <nav class="sections" aria-label="Разделы">
     <a href="#overview">Обзор</a>
     <a href="#forecast">Прогноз</a>
     <a href="#warnings">Опасности</a>
@@ -73,14 +75,9 @@
     <a href="#install">Установка</a>
   </nav>
   <div class="tools">
-    <details class="lang">
-      <summary><span class="vh">Язык: </span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.4 2.3 3.4 5 3.4 8s-1 5.7-3.4 8c-2.4-2.3-3.4-5-3.4-8s1-5.7 3.4-8z"/></svg>RU</summary>
-      <ul>
-        <li><a href="../?lang=en" hreflang="en" lang="en">English</a></li>
-        <li><a href="../ru/?lang=ru" hreflang="ru" lang="ru" aria-current="page">Русский</a></li>
-        <li><a href="../de/?lang=de" hreflang="de" lang="de">Deutsch</a></li>
-      </ul>
-    </details>
+    <nav class="langs" aria-label="Язык">
+<a href="../?lang=en" hreflang="en" lang="en" title="English">EN</a><a href="../de/?lang=de" hreflang="de" lang="de" title="Deutsch">DE</a><a href="../ru/?lang=ru" hreflang="ru" lang="ru" title="Русский" aria-current="page">RU</a>
+    </nav>
     <a class="btn primary" href="https://cloudbasepredictor.github.io/CloudbasePredictor/"><span class="long">Веб-версия</span><span class="short">Веб</span></a>
   </div>
 </div></header>

@@ -31,8 +31,10 @@
 <meta name="twitter:image:alt" content="{{og_image_alt}}">
 <link rel="stylesheet" href="{{r}}landing.css">
 <script>
-// Language: ?lang= wins and is remembered; otherwise the English page follows a remembered
-// choice or the browser languages. The pages themselves work without this script.
+// Language: ?lang= (set by the switcher links) wins and is remembered. Only the English page at
+// /landing/ redirects, to the remembered choice or else to the first of the browser languages that
+// has a page; /landing/ru/ and /landing/de/ never redirect. The #hash is kept. Without JavaScript
+// every page and link still works.
 (function () {
   var langs = ["en", "ru", "de"], here = "{{lang}}", root = "{{r}}", key = "cbp-landing-lang";
   function page(l) { return root + (l === "en" ? "" : l + "/") + location.hash; }
@@ -45,11 +47,11 @@
     return;
   }
   if (here !== "en") return;
-  var wanted = kept;
+  var wanted = langs.indexOf(kept) >= 0 ? kept : null;
   if (!wanted) {
     var list = navigator.languages || [navigator.language || "en"];
     for (var i = 0; i < list.length; i++) {
-      var code = String(list[i]).slice(0, 2).toLowerCase();
+      var code = String(list[i]).toLowerCase().split("-")[0];
       if (langs.indexOf(code) >= 0) { wanted = code; break; }
     }
   }
@@ -60,7 +62,7 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top" aria-label="Cloudbase Predictor"><img src="{{r}}img/icon-96.png" width="34" height="34" alt=""><span class="name">Cloudbase Predictor</span></a>
-  <nav aria-label="{{nav_label}}">
+  <nav class="sections" aria-label="{{nav_label}}">
     <a href="#overview">{{nav_overview}}</a>
     <a href="#forecast">{{nav_forecast}}</a>
     <a href="#warnings">{{nav_warnings}}</a>
@@ -69,12 +71,9 @@
     <a href="#install">{{nav_install}}</a>
   </nav>
   <div class="tools">
-    <details class="lang">
-      <summary><span class="vh">{{lang_label}}: </span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.4 2.3 3.4 5 3.4 8s-1 5.7-3.4 8c-2.4-2.3-3.4-5-3.4-8s1-5.7 3.4-8z"/></svg>{{lang_code}}</summary>
-      <ul>
+    <nav class="langs" aria-label="{{lang_label}}">
 {{switcher}}
-      </ul>
-    </details>
+    </nav>
     <a class="btn primary" href="https://cloudbasepredictor.github.io/CloudbasePredictor/"><span class="long">{{bar_open_long}}</span><span class="short">{{bar_open_short}}</span></a>
   </div>
 </div></header>

@@ -31,5 +31,9 @@ Styles are in `site/landing/landing.css`, pictures in `site/landing/img/`. Every
 as `<name>-light.webp` and `<name>-dark.webp`; replacing a file with the same size keeps the page
 unchanged. Screenshots stay English in every language.
 
-Language: `?lang=en|ru|de` picks a page and is remembered in the browser; without it the English
-page follows the remembered choice or the browser languages. The pages work without JavaScript.
+Language: one link, https://cloudbasepredictor.github.io/landing/, opens in the visitor's language.
+Without a remembered choice the English page goes to `ru/` or `de/` when that is the first of the
+browser languages with a page (English, or none of the three, stays here), keeping the `#hash`. The switcher in the bar
+(EN, DE, RU) links to `?lang=<code>`, which is remembered in localStorage and wins from then on.
+`ru/` and `de/` never redirect, so direct links work. Every page keeps its `canonical` and `hreflang`
+links, and the pages work without JavaScript.
