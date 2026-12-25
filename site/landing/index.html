@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f9fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06182a" media="(prefers-color-scheme: dark)">
+<title>Cloudbase Predictor: thermals, cloud base and wind for your launch site</title>
+<meta name="description" content="See at a glance which days are good for XC.">
+<link rel="canonical" href="https://cloudbasepredictor.github.io/landing/">
+<link rel="alternate" hreflang="en" href="https://cloudbasepredictor.github.io/landing/">
+<link rel="alternate" hreflang="ru" href="https://cloudbasepredictor.github.io/landing/ru/">
+<link rel="alternate" hreflang="de" href="https://cloudbasepredictor.github.io/landing/de/">
+<link rel="alternate" hreflang="x-default" href="https://cloudbasepredictor.github.io/landing/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="img/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cloudbase Predictor">
+<meta property="og:title" content="Cloudbase Predictor: read the flying day at a glance">
+<meta property="og:description" content="See at a glance which days are good for XC.">
+<meta property="og:url" content="https://cloudbasepredictor.github.io/landing/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://cloudbasepredictor.github.io/landing/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cloudbase Predictor: thermals, cloud base, wind and soundings for paragliding and soaring pilots">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cloudbase Predictor: read the flying day at a glance">
+<meta name="twitter:description" content="See at a glance which days are good for XC.">
+<meta name="twitter:image" content="https://cloudbasepredictor.github.io/landing/img/og.jpg">
+<meta name="twitter:image:alt" content="Cloudbase Predictor: thermals, cloud base, wind and soundings for paragliding and soaring pilots">
+<link rel="stylesheet" href="landing.css">
+<script>
+// Language: ?lang= wins and is remembered; otherwise the English page follows a remembered
+// choice or the browser languages. The pages themselves work without this script.
+(function () {
+  var langs = ["en", "ru", "de"], here = "en", root = "", key = "cbp-landing-lang";
+  function page(l) { return root + (l === "en" ? "" : l + "/") + location.hash; }
+  var asked = new URLSearchParams(location.search).get("lang"), kept = null;
+  try { kept = localStorage.getItem(key); } catch (e) {}
+  if (asked && langs.indexOf(asked) >= 0) {
+    try { localStorage.setItem(key, asked); } catch (e) {}
+    if (asked !== here) { location.replace(page(asked)); return; }
+    history.replaceState(null, "", location.pathname + location.hash);
+    return;
+  }
+  if (here !== "en") return;
+  var wanted = kept;
+  if (!wanted) {
+    var list = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < list.length; i++) {
+      var code = String(list[i]).slice(0, 2).toLowerCase();
+      if (langs.indexOf(code) >= 0) { wanted = code; break; }
+    }
+  }
+  if (wanted && wanted !== here && langs.indexOf(wanted) >= 0) location.replace(page(wanted));
+})();
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Cloudbase Predictor"><img src="img/icon-96.png" width="34" height="34" alt=""><span class="name">Cloudbase Predictor</span></a>
+  <nav aria-label="Sections">
+    <a href="#overview">Overview</a>
+    <a href="#forecast">Forecast</a>
+    <a href="#warnings">Warnings</a>
+    <a href="#models">Models</a>
+    <a href="#map">Map</a>
+    <a href="#install">Install</a>
+  </nav>
+  <div class="tools">
+    <details class="lang">
+      <summary><span class="vh">Language: </span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.4 2.3 3.4 5 3.4 8s-1 5.7-3.4 8c-2.4-2.3-3.4-5-3.4-8s1-5.7 3.4-8z"/></svg>EN</summary>
+      <ul>
+        <li><a href="?lang=en" hreflang="en" lang="en" aria-current="page">English</a></li>
+        <li><a href="ru/?lang=ru" hreflang="ru" lang="ru">Русский</a></li>
+        <li><a href="de/?lang=de" hreflang="de" lang="de">Deutsch</a></li>
+      </ul>
+    </details>
+    <a class="btn primary" href="https://cloudbasepredictor.github.io/CloudbasePredictor/"><span class="long">Open web app</span><span class="short">Web app</span></a>
+  </div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="copy">
+    <p class="eyebrow">Free and open source · Android and web</p>
+    <h1>Read the flying day <em>at a glance</em></h1>
+    <p class="lead">See at a glance which days are good for XC.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://cloudbasepredictor.github.io/CloudbasePredictor/">Open the web app <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      <a class="btn" href="#install">Install on Android</a>
+    </div>
+  </div>
+  <div class="art">
+    <figure class="win">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>cloudbasepredictor.github.io/CloudbasePredictor</span></div>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="img/web-thermic-dark.webp"><img src="img/web-thermic-light.webp" width="1800" height="1125" fetchpriority="high" alt="The web app on a desktop: the thermic forecast of a launch site beside the map with launch sites"></picture>
+    </figure>
+    <figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-wind-dark.webp"><img src="img/p-wind-light.webp" width="600" height="1333" alt="The Android app with the wind chart of the same place"></picture></span></figure>
+  </div>
+  <ul class="facts">
+    <li>Any point on the map</li>
+    <li>9 weather models, up to 14 days</li>
+    <li>Launch sites work offline on Android</li>
+    <li>Favourites stay on your device</li>
+    <li>9 languages</li>
+  </ul>
+</div></section>
+
+<section class="band" id="overview"><div class="wrap">
+  <div class="duo">
+    <div class="head">
+      <p class="eyebrow">All your places, the days ahead</p>
+      <h2>See where the thermals look usable, day by day</h2>
+      <p>One screen sets your saved places against the coming days. For each place and day it counts the hours that pass the limits for thermals, wind, gusts and rain, and shows from when and how high, before you open a single chart.</p>
+    </div>
+    <div class="vis">
+      <figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-overview-dark.webp"><img src="img/p-overview-light.webp" width="810" height="1800" loading="lazy" alt="The list of saved places: a row for each place, a column for each day, a bar of the usable thermal hours in each cell"></picture></span></figure>
+    </div>
+    <div class="keys">
+      <ul class="key">
+        <li><span class="kc full" aria-hidden="true"><svg viewBox="0 0 46 10"><rect y="2.5" width="46" height="5" rx="2.5" fill="currentColor" opacity=".26"/><rect x="8" width="30" height="10" rx="3" fill="#5FA739"/></svg><span><b>2.1</b><small> km</small></span></span>
+          <p><b>Full day</b>Three or more hours in a row pass the limits. The bar marks them between 8 and 20 h in the colour of the thermal strength; the number is how high the thermals reach above the place.</p></li>
+        <li><span class="kc short" aria-hidden="true"><svg viewBox="0 0 46 10"><rect y="2.5" width="46" height="5" rx="2.5" fill="currentColor" opacity=".26"/><rect x="19" width="8" height="10" rx="3" fill="#00A896"/></svg><span>0.9<small> km</small></span></span>
+          <p><b>Short day</b>One or two hours pass the limits.</p></li>
+        <li><span class="kc none" aria-hidden="true"><svg viewBox="0 0 46 10"><rect y="2.5" width="46" height="5" rx="2.5" fill="currentColor" opacity=".4"/></svg><span>wind 38</span></span>
+          <p><b>No hour passes</b>The reason in a word: rain, wind with its speed, low for thermals that stay near the ground, weak for a climb that stays below the limit.</p></li>
+      </ul>
+      <p class="tap">Tap a cell and the forecast of that place opens on that day.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="forecast"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Four views of one forecast</p>
+    <h2>Thermals, wind, sounding and clouds for the point you pick</h2>
+    <p>Tap a launch site or any point on the map. The app loads the model sounding for that spot from Open-Meteo and draws it four ways; pinch any chart to zoom the altitude range.</p>
+  </div>
+  <div class="grid g4">
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-thermic-dark.webp"><img src="img/p-thermic-light.webp" width="600" height="1333" loading="lazy" alt="Thermic view: coloured updraft cells by hour and height with a cumulus cloud drawn on top"></picture></span></figure></div>
+      <div class="txt"><h3>Thermals and cumulus</h3>
+        <p><b>When</b>Planning the day: when do the thermals start, how strong are they and how high do they go?</p>
+        <p><b>Shows</b>Updraft strength for every hour and height, the thermal top, and the cumulus drawn from cloud base to cloud top.</p></div>
+    </article>
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-wind-dark.webp"><img src="img/p-wind-light.webp" width="600" height="1333" loading="lazy" alt="Wind view: arrows with speeds on a colour field from the ground to the upper levels"></picture></span></figure></div>
+      <div class="txt"><h3>Wind at every height</h3>
+        <p><b>When</b>Choosing the launch and the route: how strong is the wind higher up?</p>
+        <p><b>Shows</b>Speed and direction from 10 m above the ground upwards through the day, colour-coded, with the freezing level and the cumulus base.</p></div>
+    </article>
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-stuve-dark.webp"><img src="img/p-stuve-light.webp" width="600" height="1333" loading="lazy" alt="Stüve diagram: temperature, dew point and parcel path with the values at a selected height"></picture></span></figure></div>
+      <div class="txt"><h3>Stüve diagram</h3>
+        <p><b>When</b>You want the reason behind the thermal forecast: inversions, dry layers, the cumulus base.</p>
+        <p><b>Shows</b>The sounding as a thermodynamic diagram (Stüve; Skew-T log-P in the app help): temperature, dew point and the parcel path for any hour. Tap a level to read its values; drag the handle to try a warmer start.</p></div>
+    </article>
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-cloud-dark.webp"><img src="img/p-cloud-light.webp" width="600" height="1333" loading="lazy" alt="Cloud view: sunshine, solar radiation, high, mid and low cloud cover and rain per hour"></picture></span></figure></div>
+      <div class="txt"><h3>Clouds, sun and rain</h3>
+        <p><b>When</b>Checking whether the sun reaches the slope, and when it stops.</p>
+        <p><b>Shows</b>Low, mid and high cloud cover, sunshine, solar radiation at the ground, and rain probability and amount.</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="warnings"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Reasons to stay on the ground</p>
+    <h2>Foehn, thunderstorms and gusts, marked on the charts</h2>
+    <p>The hours that matter are marked where you already look, so a strong afternoon does not hide the reasons to stay on the ground. No mark does not mean that it is safe to fly.</p>
+  </div>
+  <div class="grid g3">
+    <article class="feat" style="--ly:77%">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-foehn-dark.webp"><img src="img/p-foehn-light.webp" width="600" height="1333" loading="lazy" alt="Thermic view with a foehn strip under the chart"></picture></span></figure>
+        <a class="lens" href="#foehn-sheet" aria-label="Tap the strip: the pressure curve"><picture><source media="(prefers-color-scheme: dark)" srcset="img/d-foehn-dark.webp"><img src="img/d-foehn-light.webp" width="680" height="135" loading="lazy" alt="The foehn strip enlarged: hours marked possible, likely and strong"></picture></a></div>
+      <div class="txt"><h3>Foehn in the Alps</h3>
+        <p><b>When</b>The pressure difference across the main Alpine ridge builds up.</p>
+        <p><b>Shows</b>A strip under the chart with the hours of possible, likely and strong foehn, and the same mark on the day tabs. Foehn marks are shown for the Alps only.</p>
+        <a class="go" href="#foehn-sheet">Tap the strip: the pressure curve ↓</a></div>
+    </article>
+    <article class="feat" style="--ly:88%">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-storm-dark.webp"><img src="img/p-storm-light.webp" width="600" height="1333" loading="lazy" alt="Thermic view of a day with a cumulus tower growing from the thermal top through the top of the chart"></picture></span></figure>
+        <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="img/d-storm-dark.webp"><img src="img/d-storm-light.webp" width="680" height="112" loading="lazy" alt="The panel of the tapped hour enlarged: cloud layer 3.3 to 10.9 km, CAPE 1750"></picture></figure></div>
+      <div class="txt"><h3>Thunderstorm threat</h3>
+        <p><b>When</b>Warm, humid days, when the cumulus keep growing after midday.</p>
+        <p><b>Shows</b>The cloud drawn from its base to its top, so a growing tower is easy to see. Tap the hour for the cloud layer and CAPE; the cloud view adds rain probability and amount.</p></div>
+      <p class="caveat">The cloud top is a model estimate, not a storm warning: the forecast can miss thunderstorms, and a day without a tower can still bring them. Check the official weather warnings.</p>
+    </article>
+    <article class="feat" style="--ly:79%">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-gusts-dark.webp"><img src="img/p-gusts-light.webp" width="600" height="1333" loading="lazy" alt="Wind view with a gust strip under the 10 m row"></picture></span></figure>
+        <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="img/d-gusts-dark.webp"><img src="img/d-gusts-light.webp" width="680" height="176" loading="lazy" alt="The gust strip enlarged with the exact gust of the tapped hour"></picture></figure></div>
+      <div class="txt"><h3>Gusts near the ground</h3>
+        <p><b>When</b>Deciding whether the launch and the landing are manageable.</p>
+        <p><b>Shows</b>A thin strip under the 10 m wind row, coloured by the forecast gust of each hour. Tap the row for the exact value.</p></div>
+    </article>
+  </div>
+  <div class="split sheet" id="foehn-sheet">
+    <figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-foehn-sheet-dark.webp"><img src="img/p-foehn-sheet-light.webp" width="600" height="1333" loading="lazy" alt="The foehn sheet open over the forecast: south foehn with its hours, the pressure difference curve of the next days, the side of the ridge and the distance from it"></picture></span></figure>
+    <div class="txt"><h3>The foehn sheet: pressure across the ridge</h3>
+      <p><b>When</b>You tapped the foehn strip and want to know how strong it gets, and when it ends.</p>
+      <p><b>Shows</b>South or north foehn with its hours today, and a curve of the sea-level pressure difference across the main ridge for the next days, against the bands possible, likely and strong. Below: which side of the ridge the place is on and how far from it.</p></div>
+    <div class="more">
+      <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="img/d-foehn-curve-dark.webp"><img src="img/d-foehn-curve-light.webp" width="680" height="449" loading="lazy" alt="The pressure difference between Bolzano and Innsbruck over five days, with the bands possible, likely and strong"></picture></figure>
+      <p class="note">The estimate compares the ICON pressure of two stations, such as Bolzano and Innsbruck. It describes the flow over the Alps, not whether the foehn reaches a given valley.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="models"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Weather models</p>
+    <h2>Compare the models and see how fresh the run is</h2>
+  </div>
+  <div class="split">
+    <figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-models-dark.webp"><img src="img/p-models-light.webp" width="600" height="1333" loading="lazy" alt="The model list open over the forecast"></picture></span></figure>
+    <div class="txt"><h3>Model choice and model run age</h3>
+      <p><b>When</b>The models disagree, or you wonder whether a newer run is already out.</p>
+      <p><b>Shows</b>The same charts from another model in one tap. When a model does not cover the place, the app switches to one that does and says which. A forecast older than the latest model run is marked with its age.</p></div>
+    <div class="more">
+      <ul class="chips">
+        <li>ICON Seamless</li><li>ICON D2</li><li>ICON EU</li><li>ICON Global</li><li>ECMWF IFS</li><li>GFS Seamless</li><li>AROME HD</li><li>ARPEGE EU</li><li>Best match</li>
+      </ul>
+      <figure class="lens age"><picture><source media="(prefers-color-scheme: dark)" srcset="img/d-age-dark.webp"><img src="img/d-age-light.webp" width="840" height="195" loading="lazy" alt="The help window with the model run time and the download time"></picture></figure>
+      <p class="note">Forecasts of up to 14 days, depending on the model. The last forecast of a place stays readable without a signal.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="map"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Map and places</p>
+    <h2>Find a launch, keep your sites, pass them on</h2>
+    <p>ParaglidingEarth launch sites are on the map and ship with the Android app, so they are there without a signal too.</p>
+  </div>
+  <div class="grid g4">
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-map-dark.webp"><img src="img/p-map-light.webp" width="600" height="1333" loading="lazy" alt="Map with launch site flags, a search bar and chips for favourites, recent places and launch sites"></picture></span></figure></div>
+      <div class="txt"><h3>The map</h3>
+        <p><b>When</b>You open the app, at home or at a site you do not know yet.</p>
+        <p><b>Shows</b>Launch sites as flags and your favourites as stars on streets, topography or satellite imagery. Search a place or tap any point for its forecast.</p></div>
+    </article>
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-launches-dark.webp"><img src="img/p-launches-light.webp" width="600" height="1333" loading="lazy" alt="List of launch sites near the map centre with altitude and best wind directions"></picture></span></figure></div>
+      <div class="txt"><h3>Launch sites nearby</h3>
+        <p><b>When</b>Looking for a launch that suits today's wind direction.</p>
+        <p><b>Shows</b>The sites around the map centre or around you, each with its launch altitude, the wind directions it works in and the distance.</p></div>
+    </article>
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-favourites-dark.webp"><img src="img/p-favourites-light.webp" width="600" height="1333" loading="lazy" alt="Favourites list in a sheet over the map"></picture></span></figure></div>
+      <div class="txt"><h3>Favourites</h3>
+        <p><b>When</b>You fly the same handful of sites and check them every evening.</p>
+        <p><b>Shows</b>Your saved places, launch sites or any point by coordinates, each one tap from its forecast. The app can open with this list.</p></div>
+    </article>
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-share-dark.webp"><img src="img/p-share-light.webp" width="600" height="1333" loading="lazy" alt="Share favourites dialog with a QR code and a Share link button"></picture></span></figure></div>
+      <div class="txt"><h3>Share by link or QR code</h3>
+        <p><b>When</b>Moving to a new phone, or giving your sites to another pilot.</p>
+        <p><b>Shows</b>One link or QR code that holds the names and coordinates of your favourites. The other phone, or the web app, offers to add them.</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="block" id="install"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Get it</p>
+    <h2>In the browser now, on Android from the store you prefer</h2>
+    <p>Every feature is free on every channel, and the app itself needs no account.</p>
+  </div>
+  <div class="ways">
+    <article class="way">
+      <h3><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="1.8" y="3.2" width="16.4" height="13.6" rx="2.6"/><path d="M1.8 7.4h16.4"/></svg>In the browser</h3>
+      <p>The same app in a browser tab, on a phone or a desktop. Nothing to install; favourites are kept in the browser.</p>
+      <a class="btn primary" href="https://cloudbasepredictor.github.io/CloudbasePredictor/">Open the web app <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      <span class="url">cloudbasepredictor.github.io/<wbr>CloudbasePredictor</span>
+    </article>
+    <article class="way">
+      <h3><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="1.6" width="10" height="16.8" rx="2.6"/><path d="M8.6 15.4h2.8"/></svg>On Android</h3>
+      <div class="store">
+        <a class="badge" href="https://play.google.com/store/apps/details?id=com.cloudbasepredictor"><img src="img/badge-play.png" width="181" height="54" loading="lazy" alt="Get it on Google Play"></a>
+        <p><strong>Google Play</strong>A closed test for now, open to everyone. Three steps with one Google account:</p>
+        <ol class="steps">
+          <li><a href="https://groups.google.com/g/cloudbase-predictor-testers">
+            <svg viewBox="0 0 160 96" aria-hidden="true"><rect x="14" y="12" width="132" height="72" rx="8" fill="var(--card)"/><circle cx="40" cy="36" r="9" fill="var(--accent)" opacity=".85"/><circle cx="58" cy="36" r="9" fill="var(--accent)" opacity=".55"/><circle cx="76" cy="36" r="9" fill="var(--accent)" opacity=".3"/><rect x="31" y="52" width="60" height="5" rx="2.5" fill="var(--line)"/><rect x="31" y="62" width="38" height="5" rx="2.5" fill="var(--line)"/><rect x="98" y="54" width="40" height="18" rx="9" fill="var(--accent)"/><path d="M112 63h12M118 57v12" stroke="var(--accent-fg)" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>Join the testers group</span></a></li>
+          <li><a href="https://play.google.com/apps/testing/com.cloudbasepredictor">
+            <svg viewBox="0 0 160 96" aria-hidden="true"><rect x="14" y="12" width="132" height="72" rx="8" fill="var(--card)"/><circle cx="42" cy="40" r="13" fill="none" stroke="var(--ok)" stroke-width="3"/><path d="M36 40l4.5 4.5L49 36" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="64" y="31" width="64" height="5" rx="2.5" fill="var(--line)"/><rect x="64" y="42" width="44" height="5" rx="2.5" fill="var(--line)"/><rect x="28" y="60" width="104" height="16" rx="8" fill="var(--accent)"/><rect x="52" y="66" width="56" height="4" rx="2" fill="var(--accent-fg)"/></svg>
+            <span>Become a tester</span></a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.cloudbasepredictor">
+            <svg viewBox="0 0 160 96" aria-hidden="true"><rect x="14" y="12" width="132" height="72" rx="8" fill="var(--card)"/><image href="img/icon-96.png" x="26" y="22" width="30" height="30" clip-path="inset(0 round 7px)"/><rect x="64" y="27" width="62" height="5" rx="2.5" fill="var(--line)"/><rect x="64" y="38" width="40" height="5" rx="2.5" fill="var(--line)"/><rect x="26" y="60" width="108" height="16" rx="8" fill="var(--ok)"/><path d="M80 63v8M76 68l4 4 4-4" fill="none" stroke="var(--card)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Install from Google Play</span></a></li>
+        </ol>
+      </div>
+      <div class="store">
+        <a class="badge" href="https://f-droid.org/packages/com.cloudbasepredictor/"><img src="img/badge-fdroid.png" width="181" height="54" loading="lazy" alt="Get it on F-Droid"></a>
+        <p><strong>F-Droid</strong>Built by F-Droid from the published source code.</p>
+      </div>
+      <div class="store">
+        <a class="badge" href="https://github.com/CloudbasePredictor/CloudbasePredictor/releases/latest"><img src="img/badge-github.png" width="181" height="54" loading="lazy" alt="Get it on GitHub"></a>
+        <p><strong>APK from GitHub Releases</strong>The signed APK of every release, to install by hand.</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="block" id="data"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Data sources and licences</p>
+    <h2>Built on open data</h2>
+    <p>The app talks directly to these public services, and to this website for its weekly copy of the launch sites. No server of the project sits between you and the forecast or map data.</p>
+  </div>
+  <div class="cards">
+    <article><h3>Forecasts: Open-Meteo</h3><span class="lic">CC BY 4.0</span>
+      <p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>: pressure-level soundings from ICON, ECMWF IFS, GFS, AROME and ARPEGE.</p></article>
+    <article><h3>Maps: OpenStreetMap</h3><span class="lic">ODbL</span>
+      <p><a href="https://openfreemap.org/">OpenFreeMap</a> tiles with <a href="https://openmaptiles.org/">OpenMapTiles</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. More layers: <a href="https://opentopomap.org/about">OpenTopoMap</a> (CC BY-SA), <a href="https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api">NASA GIBS</a> and Esri World Imagery.</p></article>
+    <article><h3>Launch sites: ParaglidingEarth</h3><span class="lic">CC BY-SA 3.0</span>
+      <p>Launch site data by <a href="https://paragliding.earth/">ParaglidingEarth</a> contributors, copied weekly to the project's website and bundled with the Android app.</p></article>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <ul>
+    <li><a href="https://github.com/CloudbasePredictor/CloudbasePredictor">Source code</a></li>
+    <li><a href="https://cloudbasepredictor.github.io/CloudbasePredictor/privacy/">Privacy policy</a></li>
+    <li><a href="https://github.com/CloudbasePredictor/CloudbasePredictor/blob/master/LICENSE">Licence: GPL-3.0-or-later</a></li>
+    <li>Telegram: <a href="https://t.me/cloudbasepredictor_en" hreflang="en" lang="en">English</a> · <a href="https://t.me/cloudbasepredictor_ru" hreflang="ru" lang="ru">Русский</a></li>
+  </ul>
+  <small>Google Play and the Google Play logo are trademarks of Google LLC.</small>
+</div></footer>
+</body>
+</html>
