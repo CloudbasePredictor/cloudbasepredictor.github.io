@@ -45,7 +45,7 @@
   "fc_text": "Tap a launch site or any point on the map. The app loads the model sounding for that spot from Open-Meteo and draws it four ways; pinch any chart to zoom the altitude range.",
   "alt_thermic": "Thermic view: coloured updraft cells by hour and height with a cumulus cloud drawn on top",
   "thermic_title": "Thermals and cumulus",
-  "thermic_when": "Planning the day: will it work, from what hour, and how high?",
+  "thermic_when": "Planning the day: when do the thermals start, how strong are they and how high do they go?",
   "thermic_shows": "Updraft strength for every hour and height, the thermal top, and the cumulus drawn from cloud base to cloud top.",
   "alt_wind": "Wind view: arrows with speeds on a colour field from the ground to the upper levels",
   "wind_title": "Wind at every height",

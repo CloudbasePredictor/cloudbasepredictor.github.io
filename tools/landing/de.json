@@ -45,7 +45,7 @@
   "fc_text": "Tippe auf einen Startplatz oder einen beliebigen Punkt der Karte. Die App lädt den Modell-Temp für diese Stelle von Open-Meteo und zeichnet ihn auf vier Arten; mit zwei Fingern zoomst du den Höhenbereich jedes Diagramms.",
   "alt_thermic": "Thermikansicht: farbige Steigzellen nach Stunde und Höhe mit einer darüber gezeichneten Cumuluswolke",
   "thermic_title": "Thermik und Cumulus",
-  "thermic_when": "Du planst den Tag: Geht es, ab welcher Stunde und wie hoch?",
+  "thermic_when": "Du planst den Tag: Ab wann gibt es Thermik, wie stark und wie hoch?",
   "thermic_shows": "Steigwerte für jede Stunde und Höhe, die Thermikobergrenze und die Cumulus von der Wolkenbasis bis zur Wolkenobergrenze.",
   "alt_wind": "Windansicht: Pfeile mit Geschwindigkeiten auf einem Farbfeld vom Boden bis in die Höhe",
   "wind_title": "Wind in jeder Höhe",
