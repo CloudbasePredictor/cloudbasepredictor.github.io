@@ -74,7 +74,7 @@
   </nav>
   <div class="tools">
     <details class="lang">
-      <summary aria-label="Язык"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.4 2.3 3.4 5 3.4 8s-1 5.7-3.4 8c-2.4-2.3-3.4-5-3.4-8s1-5.7 3.4-8z"/></svg>RU</summary>
+      <summary><span class="vh">Язык: </span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.4 2.3 3.4 5 3.4 8s-1 5.7-3.4 8c-2.4-2.3-3.4-5-3.4-8s1-5.7 3.4-8z"/></svg>RU</summary>
       <ul>
         <li><a href="../?lang=en" hreflang="en" lang="en">English</a></li>
         <li><a href="../ru/?lang=ru" hreflang="ru" lang="ru" aria-current="page">Русский</a></li>
@@ -106,7 +106,7 @@
   <ul class="facts">
     <li>Любая точка на карте</li>
     <li>9 метеомоделей, до 14 дней</li>
-    <li>Места старта работают без сети</li>
+    <li>Места старта без сети на Android</li>
     <li>Избранное хранится на устройстве</li>
     <li>9 языков</li>
   </ul>
@@ -116,8 +116,8 @@
   <div class="duo">
     <div class="head">
       <p class="eyebrow">Все ваши места на ближайшие дни</p>
-      <h2>Сразу видно, где и в какой день летать</h2>
-      <p>Один экран сопоставляет сохранённые места с ближайшими днями. Видно, где термики пригодны для полёта, с какого часа и до какой высоты, ещё до того, как вы откроете хоть один график.</p>
+      <h2>Где и в какой день термики выглядят пригодными</h2>
+      <p>Один экран сопоставляет сохранённые места с ближайшими днями. Для каждого места и дня он считает часы, которые проходят пороги по термикам, ветру, порывам и дождю, и показывает, с какого часа и до какой высоты, ещё до того, как вы откроете хоть один график.</p>
     </div>
     <div class="vis">
       <figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-overview-dark.webp"><img src="../img/p-overview-light.webp" width="810" height="1800" loading="lazy" alt="Список сохранённых мест: строка на каждое место, столбец на каждый день, в каждой ячейке полоса пригодных часов термиков"></picture></span></figure>
@@ -125,11 +125,11 @@
     <div class="keys">
       <ul class="key">
         <li><span class="kc full" aria-hidden="true"><svg viewBox="0 0 46 10"><rect y="2.5" width="46" height="5" rx="2.5" fill="currentColor" opacity=".26"/><rect x="8" width="30" height="10" rx="3" fill="#5FA739"/></svg><span><b>2.1</b><small> km</small></span></span>
-          <p><b>Полный день</b>Три и больше пригодных часа подряд. Полоса отмечает их между 8 и 20 часами цветом силы термиков; число показывает, как высоко термики поднимаются над местом.</p></li>
+          <p><b>Полный день</b>Три и больше часа подряд проходят пороги. Полоса отмечает их между 8 и 20 часами цветом силы термиков; число показывает, как высоко термики поднимаются над местом.</p></li>
         <li><span class="kc short" aria-hidden="true"><svg viewBox="0 0 46 10"><rect y="2.5" width="46" height="5" rx="2.5" fill="currentColor" opacity=".26"/><rect x="19" width="8" height="10" rx="3" fill="#00A896"/></svg><span>0.9<small> km</small></span></span>
-          <p><b>Короткий день</b>Один или два пригодных часа: хватит на короткий полёт, но не на весь день.</p></li>
+          <p><b>Короткий день</b>Пороги проходят один или два часа.</p></li>
         <li><span class="kc none" aria-hidden="true"><svg viewBox="0 0 46 10"><rect y="2.5" width="46" height="5" rx="2.5" fill="currentColor" opacity=".4"/></svg><span>wind 38</span></span>
-          <p><b>Ни одного пригодного часа</b>Причина одним словом: дождь, ветер с его скоростью, низко, если термики остаются у земли, слабо, если подъём слишком медленный.</p></li>
+          <p><b>Ни один час не проходит</b>Причина одним словом: дождь, ветер с его скоростью, низко, если термики остаются у земли, слабо, если подъём не дотягивает до порога.</p></li>
       </ul>
       <p class="tap">Нажмите на ячейку, и откроется прогноз этого места на этот день.</p>
     </div>
@@ -144,7 +144,7 @@
   </div>
   <div class="grid g4">
     <article class="feat">
-      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-thermic-dark.webp"><img src="../img/p-thermic-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Термики»: цветные ячейки восходящих потоков по часам и высотам с нарисованным сверху кучевым облаком"></picture></span></figure></div>
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-thermic-dark.webp"><img src="../img/p-thermic-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Термичность»: цветные ячейки восходящих потоков по часам и высотам с нарисованным сверху кучевым облаком"></picture></span></figure></div>
       <div class="txt"><h3>Термики и кучевые</h3>
         <p><b>Когда</b>Планируете день: будет ли летно, с какого часа и как высоко?</p>
         <p><b>Что видно</b>Силу восходящих потоков для каждого часа и высоты, верхнюю границу термиков и кучевые от базы до верхней границы облака.</p></div>
@@ -152,17 +152,17 @@
     <article class="feat">
       <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-wind-dark.webp"><img src="../img/p-wind-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Ветер»: стрелки со скоростями на цветном поле от земли до верхних уровней"></picture></span></figure></div>
       <div class="txt"><h3>Ветер на всех высотах</h3>
-        <p><b>Когда</b>Выбираете старт и маршрут: летно ли и наверху?</p>
+        <p><b>Когда</b>Выбираете старт и маршрут: какой ветер выше?</p>
         <p><b>Что видно</b>Скорость и направление от 10 м над землёй и выше в течение дня, в цвете, с нулевой изотермой и базой кучевых.</p></div>
     </article>
     <article class="feat">
       <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-stuve-dark.webp"><img src="../img/p-stuve-light.webp" width="600" height="1333" loading="lazy" alt="Диаграмма Штюве: температура, точка росы и путь частицы со значениями на выбранной высоте"></picture></span></figure></div>
       <div class="txt"><h3>Диаграмма Штюве</h3>
         <p><b>Когда</b>Хотите понять причину прогноза термиков: инверсии, сухие слои, базу кучевых.</p>
-        <p><b>Что видно</b>Температуру, точку росы и путь частицы для любого часа. Нажмите на уровень, чтобы прочитать значения; потяните маркер, чтобы проверить более тёплый старт.</p></div>
+        <p><b>Что видно</b>Зондирование на термодинамической диаграмме (Штюве; в справке приложения — Skew-T log-P): температура, точка росы и путь частицы для любого часа. Нажмите на уровень, чтобы прочитать значения; потяните маркер, чтобы проверить более тёплый старт.</p></div>
     </article>
     <article class="feat">
-      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-cloud-dark.webp"><img src="../img/p-cloud-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Облака»: солнце, солнечная радиация, верхняя, средняя и нижняя облачность и дождь по часам"></picture></span></figure></div>
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-cloud-dark.webp"><img src="../img/p-cloud-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Облачность»: солнце, солнечная радиация, верхняя, средняя и нижняя облачность и дождь по часам"></picture></span></figure></div>
       <div class="txt"><h3>Облака, солнце и дождь</h3>
         <p><b>Когда</b>Проверяете, дойдёт ли солнце до склона и когда перестанет.</p>
         <p><b>Что видно</b>Нижнюю, среднюю и верхнюю облачность, солнце, солнечную радиацию у земли, вероятность и количество осадков.</p></div>
@@ -174,23 +174,24 @@
   <div class="head">
     <p class="eyebrow">Причины остаться на земле</p>
     <h2>Фён, грозы и порывы отмечены прямо на графиках</h2>
-    <p>Важные часы отмечены там, куда вы и так смотрите, чтобы сильный день не скрыл опасный. Отсутствие отметки не значит, что безопасно.</p>
+    <p>Важные часы отмечены там, куда вы и так смотрите, чтобы сильный день не скрыл причины остаться на земле. Отсутствие отметки не значит, что летать безопасно.</p>
   </div>
   <div class="grid g3">
     <article class="feat" style="--ly:77%">
-      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-foehn-dark.webp"><img src="../img/p-foehn-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Термики» с полосой фёна под графиком"></picture></span></figure>
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-foehn-dark.webp"><img src="../img/p-foehn-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Термичность» с полосой фёна под графиком"></picture></span></figure>
         <a class="lens" href="#foehn-sheet" aria-label="Нажмите на полосу: кривая давления"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/d-foehn-dark.webp"><img src="../img/d-foehn-light.webp" width="680" height="135" loading="lazy" alt="Полоса фёна крупно: часы, когда фён возможен, вероятен и сильный"></picture></a></div>
       <div class="txt"><h3>Фён в Альпах</h3>
         <p><b>Когда</b>Растёт разница давления через главный хребет Альп.</p>
-        <p><b>Что видно</b>Полосу под графиком с часами, когда фён возможен, вероятен или сильный, и такую же отметку на вкладках дней. За пределами Альп ничего не появляется.</p>
+        <p><b>Что видно</b>Полосу под графиком с часами, когда фён возможен, вероятен или сильный, и такую же отметку на вкладках дней. Отметки фёна показываются только для Альп.</p>
         <a class="go" href="#foehn-sheet">Нажмите на полосу: кривая давления ↓</a></div>
     </article>
     <article class="feat" style="--ly:88%">
-      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-storm-dark.webp"><img src="../img/p-storm-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Термики» в день, когда кучевая башня растёт от верхней границы термиков за верх графика"></picture></span></figure>
-        <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/d-storm-dark.webp"><img src="../img/d-storm-light.webp" width="680" height="182" loading="lazy" alt="Панель выбранного часа крупно: ограничение — дождь, слой облаков 3,3–10,9 км, CAPE 1750"></picture></figure></div>
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-storm-dark.webp"><img src="../img/p-storm-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Термичность» в день, когда кучевая башня растёт от верхней границы термиков за верх графика"></picture></span></figure>
+        <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/d-storm-dark.webp"><img src="../img/d-storm-light.webp" width="680" height="112" loading="lazy" alt="Панель выбранного часа крупно: слой облаков 3,3–10,9 км, CAPE 1750"></picture></figure></div>
       <div class="txt"><h3>Угроза грозы</h3>
         <p><b>Когда</b>Тёплые влажные дни, когда кучевые продолжают расти после полудня.</p>
-        <p><b>Что видно</b>Облако от базы до верхней границы, так что башня заметна за несколько часов. Нажмите на час, чтобы увидеть слой облаков, CAPE и то, что ограничивает термики; вид «Облака» добавляет вероятность и количество осадков.</p></div>
+        <p><b>Что видно</b>Облако от базы до верхней границы, так что растущую башню легко заметить. Нажмите на час, чтобы увидеть слой облаков и CAPE; вид «Облачность» добавляет вероятность и количество осадков.</p></div>
+      <p class="caveat">Верхняя граница облака — оценка модели, а не штормовое предупреждение: прогноз может пропустить грозу, и в день без башни гроза всё равно возможна. Смотрите официальные метеопредупреждения.</p>
     </article>
     <article class="feat" style="--ly:79%">
       <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-gusts-dark.webp"><img src="../img/p-gusts-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Ветер» с полосой порывов под строкой ветра на 10 м"></picture></span></figure>
@@ -312,7 +313,7 @@
   <div class="head">
     <p class="eyebrow">Источники данных и лицензии</p>
     <h2>На открытых данных</h2>
-    <p>Приложение обращается напрямую к этим публичным сервисам. Между вами и данными нет собственного сервера.</p>
+    <p>Приложение обращается напрямую к этим публичным сервисам и к этому сайту за еженедельной копией мест старта. Между вами и данными прогнозов и карт нет сервера проекта.</p>
   </div>
   <div class="cards">
     <article><h3>Прогнозы: Open-Meteo</h3><span class="lic">CC BY 4.0</span>

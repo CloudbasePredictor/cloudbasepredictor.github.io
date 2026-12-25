@@ -15,6 +15,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent.parent / "site" / "landing"
 SITE = "https://cloudbasepredictor.github.io/landing/"
 LANGS = ["en", "ru", "de"]  # the first one is the default and lives at /landing/
+ATTRIBUTE_KEYS = {"title", "og_title", "description", "og_image_alt", "nav_label", "foehn_go"}
 
 
 def page_dir(lang):
@@ -23,7 +24,8 @@ def page_dir(lang):
 
 def render(template, lang, strings):
     root = "" if lang == LANGS[0] else "../"
-    values = dict(strings[lang])
+    # Texts that go into attributes are escaped; the others may hold markup such as links.
+    values = {k: html.escape(v) if k in ATTRIBUTE_KEYS or k.startswith("alt_") else v for k, v in strings[lang].items()}
     values.update(
         lang=lang,
         r=root,

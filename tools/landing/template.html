@@ -70,7 +70,7 @@
   </nav>
   <div class="tools">
     <details class="lang">
-      <summary aria-label="{{lang_label}}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.4 2.3 3.4 5 3.4 8s-1 5.7-3.4 8c-2.4-2.3-3.4-5-3.4-8s1-5.7 3.4-8z"/></svg>{{lang_code}}</summary>
+      <summary><span class="vh">{{lang_label}}: </span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.4 2.3 3.4 5 3.4 8s-1 5.7-3.4 8c-2.4-2.3-3.4-5-3.4-8s1-5.7 3.4-8z"/></svg>{{lang_code}}</summary>
       <ul>
 {{switcher}}
       </ul>
@@ -181,10 +181,11 @@
     </article>
     <article class="feat" style="--ly:88%">
       <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/p-storm-dark.webp"><img src="{{r}}img/p-storm-light.webp" width="600" height="1333" loading="lazy" alt="{{alt_storm}}"></picture></span></figure>
-        <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/d-storm-dark.webp"><img src="{{r}}img/d-storm-light.webp" width="680" height="182" loading="lazy" alt="{{alt_storm_lens}}"></picture></figure></div>
+        <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/d-storm-dark.webp"><img src="{{r}}img/d-storm-light.webp" width="680" height="112" loading="lazy" alt="{{alt_storm_lens}}"></picture></figure></div>
       <div class="txt"><h3>{{storm_title}}</h3>
         <p><b>{{when}}</b>{{storm_when}}</p>
         <p><b>{{shows}}</b>{{storm_shows}}</p></div>
+      <p class="caveat">{{storm_caveat}}</p>
     </article>
     <article class="feat" style="--ly:79%">
       <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/p-gusts-dark.webp"><img src="{{r}}img/p-gusts-light.webp" width="600" height="1333" loading="lazy" alt="{{alt_gusts}}"></picture></span></figure>

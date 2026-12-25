@@ -12,6 +12,9 @@ The root site of https://cloudbasepredictor.github.io/: the landing page of [Clo
 | `tools/landing/` | not served | Template and texts the landing pages are built from |
 
 `.github/workflows/pages.yml` publishes `site/` to GitHub Pages on every push to `master`.
+`.github/workflows/check.yml` runs on every pull request: the generated pages must be up to date
+(`build.py --check`), the HTML must pass `html-validate` (`tools/landing/.htmlvalidate.json`), and the
+App Links file must name the app.
 
 ## Landing page
 

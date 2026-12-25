@@ -74,7 +74,7 @@
   </nav>
   <div class="tools">
     <details class="lang">
-      <summary aria-label="Sprache"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.4 2.3 3.4 5 3.4 8s-1 5.7-3.4 8c-2.4-2.3-3.4-5-3.4-8s1-5.7 3.4-8z"/></svg>DE</summary>
+      <summary><span class="vh">Sprache: </span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.4 2.3 3.4 5 3.4 8s-1 5.7-3.4 8c-2.4-2.3-3.4-5-3.4-8s1-5.7 3.4-8z"/></svg>DE</summary>
       <ul>
         <li><a href="../?lang=en" hreflang="en" lang="en">English</a></li>
         <li><a href="../ru/?lang=ru" hreflang="ru" lang="ru">Русский</a></li>
@@ -106,7 +106,7 @@
   <ul class="facts">
     <li>Jeder Punkt auf der Karte</li>
     <li>9 Wettermodelle, bis zu 14 Tage</li>
-    <li>Startplätze auch offline</li>
+    <li>Startplätze offline auf Android</li>
     <li>Favoriten bleiben auf deinem Gerät</li>
     <li>9 Sprachen</li>
   </ul>
@@ -116,8 +116,8 @@
   <div class="duo">
     <div class="head">
       <p class="eyebrow">Alle deine Orte, die nächsten Tage</p>
-      <h2>Sieh, welcher Startplatz an welchem Tag geht</h2>
-      <p>Ein Bildschirm stellt deine gespeicherten Orte den kommenden Tagen gegenüber. Du siehst, wo die Thermik nutzbar ist, ab wann und wie hoch, bevor du ein einziges Diagramm öffnest.</p>
+      <h2>Sieh, wo die Thermik nutzbar aussieht, Tag für Tag</h2>
+      <p>Ein Bildschirm stellt deine gespeicherten Orte den kommenden Tagen gegenüber. Für jeden Ort und Tag zählt er die Stunden, die die Grenzen für Thermik, Wind, Böen und Regen einhalten, und zeigt ab wann und wie hoch, bevor du ein einziges Diagramm öffnest.</p>
     </div>
     <div class="vis">
       <figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-overview-dark.webp"><img src="../img/p-overview-light.webp" width="810" height="1800" loading="lazy" alt="Die Liste der gespeicherten Orte: eine Zeile pro Ort, eine Spalte pro Tag, in jeder Zelle ein Balken der nutzbaren Thermikstunden"></picture></span></figure>
@@ -125,11 +125,11 @@
     <div class="keys">
       <ul class="key">
         <li><span class="kc full" aria-hidden="true"><svg viewBox="0 0 46 10"><rect y="2.5" width="46" height="5" rx="2.5" fill="currentColor" opacity=".26"/><rect x="8" width="30" height="10" rx="3" fill="#5FA739"/></svg><span><b>2.1</b><small> km</small></span></span>
-          <p><b>Ganzer Tag</b>Drei oder mehr nutzbare Stunden am Stück. Der Balken markiert sie zwischen 8 und 20 Uhr in der Farbe der Thermikstärke; die Zahl sagt, wie hoch die Thermik über den Ort reicht.</p></li>
+          <p><b>Ganzer Tag</b>Drei oder mehr Stunden am Stück halten die Grenzen ein. Der Balken markiert sie zwischen 8 und 20 Uhr in der Farbe der Thermikstärke; die Zahl sagt, wie hoch die Thermik über den Ort reicht.</p></li>
         <li><span class="kc short" aria-hidden="true"><svg viewBox="0 0 46 10"><rect y="2.5" width="46" height="5" rx="2.5" fill="currentColor" opacity=".26"/><rect x="19" width="8" height="10" rx="3" fill="#00A896"/></svg><span>0.9<small> km</small></span></span>
-          <p><b>Kurzer Tag</b>Ein oder zwei nutzbare Stunden: genug für einen kurzen Flug, nicht für einen ganzen Tag.</p></li>
+          <p><b>Kurzer Tag</b>Ein oder zwei Stunden halten die Grenzen ein.</p></li>
         <li><span class="kc none" aria-hidden="true"><svg viewBox="0 0 46 10"><rect y="2.5" width="46" height="5" rx="2.5" fill="currentColor" opacity=".4"/></svg><span>wind 38</span></span>
-          <p><b>Keine nutzbare Stunde</b>Der Grund in einem Wort: Regen, Wind mit seiner Stärke, niedrig für Thermik, die nah am Boden bleibt, schwach für ein zu langsames Steigen.</p></li>
+          <p><b>Keine Stunde hält sie ein</b>Der Grund in einem Wort: Regen, Wind mit seiner Stärke, niedrig für Thermik, die nah am Boden bleibt, schwach für ein Steigen unter der Grenze.</p></li>
       </ul>
       <p class="tap">Tippe auf eine Zelle, und die Vorhersage dieses Ortes öffnet sich an diesem Tag.</p>
     </div>
@@ -152,14 +152,14 @@
     <article class="feat">
       <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-wind-dark.webp"><img src="../img/p-wind-light.webp" width="600" height="1333" loading="lazy" alt="Windansicht: Pfeile mit Geschwindigkeiten auf einem Farbfeld vom Boden bis in die Höhe"></picture></span></figure></div>
       <div class="txt"><h3>Wind in jeder Höhe</h3>
-        <p><b>Wann</b>Du wählst Startplatz und Route: Ist es auch oben fliegbar?</p>
+        <p><b>Wann</b>Du wählst Startplatz und Route: Wie stark ist der Wind weiter oben?</p>
         <p><b>Zeigt</b>Stärke und Richtung ab 10 m über Grund nach oben über den Tag, farbcodiert, mit Nullgradgrenze und Cumulusbasis.</p></div>
     </article>
     <article class="feat">
-      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-stuve-dark.webp"><img src="../img/p-stuve-light.webp" width="600" height="1333" loading="lazy" alt="Stüve-Diagramm: Temperatur, Taupunkt und Partikelpfad mit den Werten in einer gewählten Höhe"></picture></span></figure></div>
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-stuve-dark.webp"><img src="../img/p-stuve-light.webp" width="600" height="1333" loading="lazy" alt="Stüve-Diagramm: Temperatur, Taupunkt und Paketweg mit den Werten in einer gewählten Höhe"></picture></span></figure></div>
       <div class="txt"><h3>Stüve-Diagramm</h3>
         <p><b>Wann</b>Du willst den Grund hinter der Thermikvorhersage sehen: Inversionen, trockene Schichten, die Cumulusbasis.</p>
-        <p><b>Zeigt</b>Temperatur, Taupunkt und Partikelpfad für jede Stunde. Tippe auf eine Höhe, um ihre Werte zu lesen; zieh den Griff, um einen wärmeren Start zu testen.</p></div>
+        <p><b>Zeigt</b>Der Temp als thermodynamisches Diagramm (Stüve; in der App-Hilfe Skew-T-log-P): Temperatur, Taupunkt und Paketweg für jede Stunde. Tippe auf eine Höhe, um ihre Werte zu lesen; zieh den Griff, um einen wärmeren Start zu testen.</p></div>
     </article>
     <article class="feat">
       <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-cloud-dark.webp"><img src="../img/p-cloud-light.webp" width="600" height="1333" loading="lazy" alt="Wolkenansicht: Sonnenschein, Globalstrahlung, hohe, mittlere und tiefe Bewölkung und Regen pro Stunde"></picture></span></figure></div>
@@ -174,7 +174,7 @@
   <div class="head">
     <p class="eyebrow">Gründe, am Boden zu bleiben</p>
     <h2>Föhn, Gewitter und Böen, markiert in den Diagrammen</h2>
-    <p>Die entscheidenden Stunden sind dort markiert, wo du ohnehin hinschaust, damit ein starker Nachmittag keinen gefährlichen verdeckt. Keine Markierung heißt nicht sicher.</p>
+    <p>Die entscheidenden Stunden sind dort markiert, wo du ohnehin hinschaust, damit ein starker Nachmittag die Gründe, am Boden zu bleiben, nicht verdeckt. Keine Markierung heißt nicht, dass das Fliegen sicher ist.</p>
   </div>
   <div class="grid g3">
     <article class="feat" style="--ly:77%">
@@ -182,15 +182,16 @@
         <a class="lens" href="#foehn-sheet" aria-label="Tippe auf den Streifen: die Druckkurve"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/d-foehn-dark.webp"><img src="../img/d-foehn-light.webp" width="680" height="135" loading="lazy" alt="Der Föhnstreifen vergrößert: Stunden mit möglichem, wahrscheinlichem und starkem Föhn"></picture></a></div>
       <div class="txt"><h3>Föhn in den Alpen</h3>
         <p><b>Wann</b>Der Druckunterschied über den Alpenhauptkamm baut sich auf.</p>
-        <p><b>Zeigt</b>Einen Streifen unter dem Diagramm mit den Stunden mit möglichem, wahrscheinlichem und starkem Föhn, und dieselbe Markierung auf den Tagesreitern. Außerhalb der Alpen erscheint nichts.</p>
+        <p><b>Zeigt</b>Einen Streifen unter dem Diagramm mit den Stunden mit möglichem, wahrscheinlichem und starkem Föhn, und dieselbe Markierung auf den Tagesreitern. Föhnmarkierungen gibt es nur für die Alpen.</p>
         <a class="go" href="#foehn-sheet">Tippe auf den Streifen: die Druckkurve ↓</a></div>
     </article>
     <article class="feat" style="--ly:88%">
       <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-storm-dark.webp"><img src="../img/p-storm-light.webp" width="600" height="1333" loading="lazy" alt="Thermikansicht eines Tages mit einem Cumulusturm, der von der Thermikobergrenze über den oberen Rand des Diagramms wächst"></picture></span></figure>
-        <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/d-storm-dark.webp"><img src="../img/d-storm-light.webp" width="680" height="182" loading="lazy" alt="Das Feld der angetippten Stunde vergrößert: Begrenzung Regen, Wolkenschicht 3,3 bis 10,9 km, CAPE 1750"></picture></figure></div>
+        <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/d-storm-dark.webp"><img src="../img/d-storm-light.webp" width="680" height="112" loading="lazy" alt="Das Feld der angetippten Stunde vergrößert: Wolkenschicht 3,3 bis 10,9 km, CAPE 1750"></picture></figure></div>
       <div class="txt"><h3>Gewittergefahr</h3>
         <p><b>Wann</b>Warme, feuchte Tage, an denen die Cumulus nach Mittag weiter wachsen.</p>
-        <p><b>Zeigt</b>Die Wolke von der Basis bis zur Obergrenze, sodass ein Turm Stunden vorher auffällt. Tippe auf die Stunde für Wolkenschicht, CAPE und das, was die Thermik begrenzt; die Wolkenansicht ergänzt Regenwahrscheinlichkeit und -menge.</p></div>
+        <p><b>Zeigt</b>Die Wolke von der Basis bis zur Obergrenze, sodass ein wachsender Turm leicht zu sehen ist. Tippe auf die Stunde für Wolkenschicht und CAPE; die Wolkenansicht ergänzt Regenwahrscheinlichkeit und -menge.</p></div>
+      <p class="caveat">Die Wolkenobergrenze ist eine Modellschätzung, keine Gewitterwarnung: Die Vorhersage kann Gewitter übersehen, und auch ein Tag ohne Turm kann Gewitter bringen. Beachte die amtlichen Wetterwarnungen.</p>
     </article>
     <article class="feat" style="--ly:79%">
       <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-gusts-dark.webp"><img src="../img/p-gusts-light.webp" width="600" height="1333" loading="lazy" alt="Windansicht mit einem Böenstreifen unter der 10-m-Zeile"></picture></span></figure>
@@ -268,7 +269,7 @@
 
 <section class="block" id="install"><div class="wrap">
   <div class="head">
-    <p class="eyebrow">Holen</p>
+    <p class="eyebrow">So bekommst du die App</p>
     <h2>Sofort im Browser, auf Android aus dem Store deiner Wahl</h2>
     <p>Jede Funktion ist auf jedem Weg kostenlos, und die App selbst braucht kein Konto.</p>
   </div>
@@ -312,7 +313,7 @@
   <div class="head">
     <p class="eyebrow">Datenquellen und Lizenzen</p>
     <h2>Auf offenen Daten gebaut</h2>
-    <p>Die App spricht direkt mit diesen öffentlichen Diensten. Zwischen dir und den Daten steht kein eigener Server.</p>
+    <p>Die App spricht direkt mit diesen öffentlichen Diensten und mit dieser Website für ihre wöchentliche Kopie der Startplätze. Zwischen dir und den Vorhersage- und Kartendaten steht kein Server des Projekts.</p>
   </div>
   <div class="cards">
     <article><h3>Vorhersagen: Open-Meteo</h3><span class="lic">CC BY 4.0</span>

@@ -74,7 +74,7 @@
   </nav>
   <div class="tools">
     <details class="lang">
-      <summary aria-label="Language"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.4 2.3 3.4 5 3.4 8s-1 5.7-3.4 8c-2.4-2.3-3.4-5-3.4-8s1-5.7 3.4-8z"/></svg>EN</summary>
+      <summary><span class="vh">Language: </span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.4 2.3 3.4 5 3.4 8s-1 5.7-3.4 8c-2.4-2.3-3.4-5-3.4-8s1-5.7 3.4-8z"/></svg>EN</summary>
       <ul>
         <li><a href="?lang=en" hreflang="en" lang="en" aria-current="page">English</a></li>
         <li><a href="ru/?lang=ru" hreflang="ru" lang="ru">Русский</a></li>
@@ -106,7 +106,7 @@
   <ul class="facts">
     <li>Any point on the map</li>
     <li>9 weather models, up to 14 days</li>
-    <li>Launch sites work offline</li>
+    <li>Launch sites work offline on Android</li>
     <li>Favourites stay on your device</li>
     <li>9 languages</li>
   </ul>
@@ -116,8 +116,8 @@
   <div class="duo">
     <div class="head">
       <p class="eyebrow">All your places, the days ahead</p>
-      <h2>See which site works on which day</h2>
-      <p>One screen sets your saved places against the coming days. You see where the thermals are usable, from when and how high, before you open a single chart.</p>
+      <h2>See where the thermals look usable, day by day</h2>
+      <p>One screen sets your saved places against the coming days. For each place and day it counts the hours that pass the limits for thermals, wind, gusts and rain, and shows from when and how high, before you open a single chart.</p>
     </div>
     <div class="vis">
       <figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-overview-dark.webp"><img src="img/p-overview-light.webp" width="810" height="1800" loading="lazy" alt="The list of saved places: a row for each place, a column for each day, a bar of the usable thermal hours in each cell"></picture></span></figure>
@@ -125,11 +125,11 @@
     <div class="keys">
       <ul class="key">
         <li><span class="kc full" aria-hidden="true"><svg viewBox="0 0 46 10"><rect y="2.5" width="46" height="5" rx="2.5" fill="currentColor" opacity=".26"/><rect x="8" width="30" height="10" rx="3" fill="#5FA739"/></svg><span><b>2.1</b><small> km</small></span></span>
-          <p><b>Full day</b>Three or more usable hours in a row. The bar marks them between 8 and 20 h in the colour of the thermal strength; the number is how high the thermals reach above the place.</p></li>
+          <p><b>Full day</b>Three or more hours in a row pass the limits. The bar marks them between 8 and 20 h in the colour of the thermal strength; the number is how high the thermals reach above the place.</p></li>
         <li><span class="kc short" aria-hidden="true"><svg viewBox="0 0 46 10"><rect y="2.5" width="46" height="5" rx="2.5" fill="currentColor" opacity=".26"/><rect x="19" width="8" height="10" rx="3" fill="#00A896"/></svg><span>0.9<small> km</small></span></span>
-          <p><b>Short day</b>One or two usable hours: enough for a short flight, not for a day out.</p></li>
+          <p><b>Short day</b>One or two hours pass the limits.</p></li>
         <li><span class="kc none" aria-hidden="true"><svg viewBox="0 0 46 10"><rect y="2.5" width="46" height="5" rx="2.5" fill="currentColor" opacity=".4"/></svg><span>wind 38</span></span>
-          <p><b>No usable hour</b>The reason in a word: rain, wind with its speed, low for thermals that stay near the ground, weak for a climb too slow to use.</p></li>
+          <p><b>No hour passes</b>The reason in a word: rain, wind with its speed, low for thermals that stay near the ground, weak for a climb that stays below the limit.</p></li>
       </ul>
       <p class="tap">Tap a cell and the forecast of that place opens on that day.</p>
     </div>
@@ -152,14 +152,14 @@
     <article class="feat">
       <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-wind-dark.webp"><img src="img/p-wind-light.webp" width="600" height="1333" loading="lazy" alt="Wind view: arrows with speeds on a colour field from the ground to the upper levels"></picture></span></figure></div>
       <div class="txt"><h3>Wind at every height</h3>
-        <p><b>When</b>Choosing the launch and the route: is it flyable up high as well?</p>
+        <p><b>When</b>Choosing the launch and the route: how strong is the wind higher up?</p>
         <p><b>Shows</b>Speed and direction from 10 m above the ground upwards through the day, colour-coded, with the freezing level and the cumulus base.</p></div>
     </article>
     <article class="feat">
       <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-stuve-dark.webp"><img src="img/p-stuve-light.webp" width="600" height="1333" loading="lazy" alt="Stüve diagram: temperature, dew point and parcel path with the values at a selected height"></picture></span></figure></div>
       <div class="txt"><h3>Stüve diagram</h3>
         <p><b>When</b>You want the reason behind the thermal forecast: inversions, dry layers, the cumulus base.</p>
-        <p><b>Shows</b>Temperature, dew point and the parcel path for any hour. Tap a level to read its values; drag the handle to try a warmer start.</p></div>
+        <p><b>Shows</b>The sounding as a thermodynamic diagram (Stüve; Skew-T log-P in the app help): temperature, dew point and the parcel path for any hour. Tap a level to read its values; drag the handle to try a warmer start.</p></div>
     </article>
     <article class="feat">
       <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-cloud-dark.webp"><img src="img/p-cloud-light.webp" width="600" height="1333" loading="lazy" alt="Cloud view: sunshine, solar radiation, high, mid and low cloud cover and rain per hour"></picture></span></figure></div>
@@ -174,7 +174,7 @@
   <div class="head">
     <p class="eyebrow">Reasons to stay on the ground</p>
     <h2>Foehn, thunderstorms and gusts, marked on the charts</h2>
-    <p>The hours that matter are marked where you already look, so a strong afternoon does not hide a dangerous one. No mark does not mean safe.</p>
+    <p>The hours that matter are marked where you already look, so a strong afternoon does not hide the reasons to stay on the ground. No mark does not mean that it is safe to fly.</p>
   </div>
   <div class="grid g3">
     <article class="feat" style="--ly:77%">
@@ -182,15 +182,16 @@
         <a class="lens" href="#foehn-sheet" aria-label="Tap the strip: the pressure curve"><picture><source media="(prefers-color-scheme: dark)" srcset="img/d-foehn-dark.webp"><img src="img/d-foehn-light.webp" width="680" height="135" loading="lazy" alt="The foehn strip enlarged: hours marked possible, likely and strong"></picture></a></div>
       <div class="txt"><h3>Foehn in the Alps</h3>
         <p><b>When</b>The pressure difference across the main Alpine ridge builds up.</p>
-        <p><b>Shows</b>A strip under the chart with the hours of possible, likely and strong foehn, and the same mark on the day tabs. Outside the Alps nothing appears.</p>
+        <p><b>Shows</b>A strip under the chart with the hours of possible, likely and strong foehn, and the same mark on the day tabs. Foehn marks are shown for the Alps only.</p>
         <a class="go" href="#foehn-sheet">Tap the strip: the pressure curve ↓</a></div>
     </article>
     <article class="feat" style="--ly:88%">
       <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-storm-dark.webp"><img src="img/p-storm-light.webp" width="600" height="1333" loading="lazy" alt="Thermic view of a day with a cumulus tower growing from the thermal top through the top of the chart"></picture></span></figure>
-        <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="img/d-storm-dark.webp"><img src="img/d-storm-light.webp" width="680" height="182" loading="lazy" alt="The panel of the tapped hour enlarged: limit rain, cloud layer 3.3 to 10.9 km, CAPE 1750"></picture></figure></div>
+        <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="img/d-storm-dark.webp"><img src="img/d-storm-light.webp" width="680" height="112" loading="lazy" alt="The panel of the tapped hour enlarged: cloud layer 3.3 to 10.9 km, CAPE 1750"></picture></figure></div>
       <div class="txt"><h3>Thunderstorm threat</h3>
         <p><b>When</b>Warm, humid days, when the cumulus keep growing after midday.</p>
-        <p><b>Shows</b>The cloud drawn from its base to its top, so a tower stands out hours ahead. Tap the hour for the cloud layer, CAPE and what limits the thermals; the cloud view adds rain probability and amount.</p></div>
+        <p><b>Shows</b>The cloud drawn from its base to its top, so a growing tower is easy to see. Tap the hour for the cloud layer and CAPE; the cloud view adds rain probability and amount.</p></div>
+      <p class="caveat">The cloud top is a model estimate, not a storm warning: the forecast can miss thunderstorms, and a day without a tower can still bring them. Check the official weather warnings.</p>
     </article>
     <article class="feat" style="--ly:79%">
       <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="img/p-gusts-dark.webp"><img src="img/p-gusts-light.webp" width="600" height="1333" loading="lazy" alt="Wind view with a gust strip under the 10 m row"></picture></span></figure>
@@ -312,7 +313,7 @@
   <div class="head">
     <p class="eyebrow">Data sources and licences</p>
     <h2>Built on open data</h2>
-    <p>The app talks directly to these public services. It has no server of its own between you and the data.</p>
+    <p>The app talks directly to these public services, and to this website for its weekly copy of the launch sites. No server of the project sits between you and the forecast or map data.</p>
   </div>
   <div class="cards">
     <article><h3>Forecasts: Open-Meteo</h3><span class="lic">CC BY 4.0</span>
