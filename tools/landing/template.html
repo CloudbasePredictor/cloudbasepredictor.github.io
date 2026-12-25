@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f9fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06182a" media="(prefers-color-scheme: dark)">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+{{hreflang}}
+<link rel="icon" href="{{r}}favicon.ico" sizes="32x32">
+<link rel="icon" href="{{r}}img/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="{{r}}img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cloudbase Predictor">
+<meta property="og:title" content="{{og_title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:locale" content="{{og_locale}}">
+{{og_alternates}}
+<meta property="og:image" content="{{site}}img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{og_image_alt}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{og_title}}">
+<meta name="twitter:description" content="{{description}}">
+<meta name="twitter:image" content="{{site}}img/og.jpg">
+<meta name="twitter:image:alt" content="{{og_image_alt}}">
+<link rel="stylesheet" href="{{r}}landing.css">
+<script>
+// Language: ?lang= wins and is remembered; otherwise the English page follows a remembered
+// choice or the browser languages. The pages themselves work without this script.
+(function () {
+  var langs = ["en", "ru", "de"], here = "{{lang}}", root = "{{r}}", key = "cbp-landing-lang";
+  function page(l) { return root + (l === "en" ? "" : l + "/") + location.hash; }
+  var asked = new URLSearchParams(location.search).get("lang"), kept = null;
+  try { kept = localStorage.getItem(key); } catch (e) {}
+  if (asked && langs.indexOf(asked) >= 0) {
+    try { localStorage.setItem(key, asked); } catch (e) {}
+    if (asked !== here) { location.replace(page(asked)); return; }
+    history.replaceState(null, "", location.pathname + location.hash);
+    return;
+  }
+  if (here !== "en") return;
+  var wanted = kept;
+  if (!wanted) {
+    var list = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < list.length; i++) {
+      var code = String(list[i]).slice(0, 2).toLowerCase();
+      if (langs.indexOf(code) >= 0) { wanted = code; break; }
+    }
+  }
+  if (wanted && wanted !== here && langs.indexOf(wanted) >= 0) location.replace(page(wanted));
+})();
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Cloudbase Predictor"><img src="{{r}}img/icon-96.png" width="34" height="34" alt=""><span class="name">Cloudbase Predictor</span></a>
+  <nav aria-label="{{nav_label}}">
+    <a href="#overview">{{nav_overview}}</a>
+    <a href="#forecast">{{nav_forecast}}</a>
+    <a href="#warnings">{{nav_warnings}}</a>
+    <a href="#models">{{nav_models}}</a>
+    <a href="#map">{{nav_map}}</a>
+    <a href="#install">{{nav_install}}</a>
+  </nav>
+  <div class="tools">
+    <details class="lang">
+      <summary aria-label="{{lang_label}}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.4 2.3 3.4 5 3.4 8s-1 5.7-3.4 8c-2.4-2.3-3.4-5-3.4-8s1-5.7 3.4-8z"/></svg>{{lang_code}}</summary>
+      <ul>
+{{switcher}}
+      </ul>
+    </details>
+    <a class="btn primary" href="https://cloudbasepredictor.github.io/CloudbasePredictor/"><span class="long">{{bar_open_long}}</span><span class="short">{{bar_open_short}}</span></a>
+  </div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="copy">
+    <p class="eyebrow">{{hero_eyebrow}}</p>
+    <h1>{{hero_title}}</h1>
+    <p class="lead">{{hero_lead}}</p>
+    <div class="cta">
+      <a class="btn primary" href="https://cloudbasepredictor.github.io/CloudbasePredictor/">{{open_web_app}} <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      <a class="btn" href="#install">{{install_android}}</a>
+    </div>
+  </div>
+  <div class="art">
+    <figure class="win">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>cloudbasepredictor.github.io/CloudbasePredictor</span></div>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/web-thermic-dark.webp"><img src="{{r}}img/web-thermic-light.webp" width="1800" height="1125" fetchpriority="high" alt="{{alt_web}}"></picture>
+    </figure>
+    <figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/p-wind-dark.webp"><img src="{{r}}img/p-wind-light.webp" width="600" height="1333" alt="{{alt_hero_phone}}"></picture></span></figure>
+  </div>
+  <ul class="facts">
+    <li>{{fact_1}}</li>
+    <li>{{fact_2}}</li>
+    <li>{{fact_3}}</li>
+    <li>{{fact_4}}</li>
+    <li>{{fact_5}}</li>
+  </ul>
+</div></section>
+
+<section class="band" id="overview"><div class="wrap">
+  <div class="duo">
+    <div class="head">
+      <p class="eyebrow">{{ov_eyebrow}}</p>
+      <h2>{{ov_title}}</h2>
+      <p>{{ov_text}}</p>
+    </div>
+    <div class="vis">
+      <figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/p-overview-dark.webp"><img src="{{r}}img/p-overview-light.webp" width="810" height="1800" loading="lazy" alt="{{alt_overview}}"></picture></span></figure>
+    </div>
+    <div class="keys">
+      <ul class="key">
+        <li><span class="kc full" aria-hidden="true"><svg viewBox="0 0 46 10"><rect y="2.5" width="46" height="5" rx="2.5" fill="currentColor" opacity=".26"/><rect x="8" width="30" height="10" rx="3" fill="#5FA739"/></svg><span><b>2.1</b><small> km</small></span></span>
+          <p><b>{{key_full_title}}</b>{{key_full_text}}</p></li>
+        <li><span class="kc short" aria-hidden="true"><svg viewBox="0 0 46 10"><rect y="2.5" width="46" height="5" rx="2.5" fill="currentColor" opacity=".26"/><rect x="19" width="8" height="10" rx="3" fill="#00A896"/></svg><span>0.9<small> km</small></span></span>
+          <p><b>{{key_short_title}}</b>{{key_short_text}}</p></li>
+        <li><span class="kc none" aria-hidden="true"><svg viewBox="0 0 46 10"><rect y="2.5" width="46" height="5" rx="2.5" fill="currentColor" opacity=".4"/></svg><span>wind 38</span></span>
+          <p><b>{{key_none_title}}</b>{{key_none_text}}</p></li>
+      </ul>
+      <p class="tap">{{ov_tap}}</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="forecast"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">{{fc_eyebrow}}</p>
+    <h2>{{fc_title}}</h2>
+    <p>{{fc_text}}</p>
+  </div>
+  <div class="grid g4">
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/p-thermic-dark.webp"><img src="{{r}}img/p-thermic-light.webp" width="600" height="1333" loading="lazy" alt="{{alt_thermic}}"></picture></span></figure></div>
+      <div class="txt"><h3>{{thermic_title}}</h3>
+        <p><b>{{when}}</b>{{thermic_when}}</p>
+        <p><b>{{shows}}</b>{{thermic_shows}}</p></div>
+    </article>
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/p-wind-dark.webp"><img src="{{r}}img/p-wind-light.webp" width="600" height="1333" loading="lazy" alt="{{alt_wind}}"></picture></span></figure></div>
+      <div class="txt"><h3>{{wind_title}}</h3>
+        <p><b>{{when}}</b>{{wind_when}}</p>
+        <p><b>{{shows}}</b>{{wind_shows}}</p></div>
+    </article>
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/p-stuve-dark.webp"><img src="{{r}}img/p-stuve-light.webp" width="600" height="1333" loading="lazy" alt="{{alt_stuve}}"></picture></span></figure></div>
+      <div class="txt"><h3>{{stuve_title}}</h3>
+        <p><b>{{when}}</b>{{stuve_when}}</p>
+        <p><b>{{shows}}</b>{{stuve_shows}}</p></div>
+    </article>
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/p-cloud-dark.webp"><img src="{{r}}img/p-cloud-light.webp" width="600" height="1333" loading="lazy" alt="{{alt_cloud}}"></picture></span></figure></div>
+      <div class="txt"><h3>{{cloud_title}}</h3>
+        <p><b>{{when}}</b>{{cloud_when}}</p>
+        <p><b>{{shows}}</b>{{cloud_shows}}</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="warnings"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">{{wr_eyebrow}}</p>
+    <h2>{{wr_title}}</h2>
+    <p>{{wr_text}}</p>
+  </div>
+  <div class="grid g3">
+    <article class="feat" style="--ly:77%">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/p-foehn-dark.webp"><img src="{{r}}img/p-foehn-light.webp" width="600" height="1333" loading="lazy" alt="{{alt_foehn}}"></picture></span></figure>
+        <a class="lens" href="#foehn-sheet" aria-label="{{foehn_go}}"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/d-foehn-dark.webp"><img src="{{r}}img/d-foehn-light.webp" width="680" height="135" loading="lazy" alt="{{alt_foehn_lens}}"></picture></a></div>
+      <div class="txt"><h3>{{foehn_title}}</h3>
+        <p><b>{{when}}</b>{{foehn_when}}</p>
+        <p><b>{{shows}}</b>{{foehn_shows}}</p>
+        <a class="go" href="#foehn-sheet">{{foehn_go}} ↓</a></div>
+    </article>
+    <article class="feat" style="--ly:88%">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/p-storm-dark.webp"><img src="{{r}}img/p-storm-light.webp" width="600" height="1333" loading="lazy" alt="{{alt_storm}}"></picture></span></figure>
+        <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/d-storm-dark.webp"><img src="{{r}}img/d-storm-light.webp" width="680" height="182" loading="lazy" alt="{{alt_storm_lens}}"></picture></figure></div>
+      <div class="txt"><h3>{{storm_title}}</h3>
+        <p><b>{{when}}</b>{{storm_when}}</p>
+        <p><b>{{shows}}</b>{{storm_shows}}</p></div>
+    </article>
+    <article class="feat" style="--ly:79%">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/p-gusts-dark.webp"><img src="{{r}}img/p-gusts-light.webp" width="600" height="1333" loading="lazy" alt="{{alt_gusts}}"></picture></span></figure>
+        <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/d-gusts-dark.webp"><img src="{{r}}img/d-gusts-light.webp" width="680" height="176" loading="lazy" alt="{{alt_gusts_lens}}"></picture></figure></div>
+      <div class="txt"><h3>{{gusts_title}}</h3>
+        <p><b>{{when}}</b>{{gusts_when}}</p>
+        <p><b>{{shows}}</b>{{gusts_shows}}</p></div>
+    </article>
+  </div>
+  <div class="split sheet" id="foehn-sheet">
+    <figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/p-foehn-sheet-dark.webp"><img src="{{r}}img/p-foehn-sheet-light.webp" width="600" height="1333" loading="lazy" alt="{{alt_sheet}}"></picture></span></figure>
+    <div class="txt"><h3>{{sheet_title}}</h3>
+      <p><b>{{when}}</b>{{sheet_when}}</p>
+      <p><b>{{shows}}</b>{{sheet_shows}}</p></div>
+    <div class="more">
+      <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/d-foehn-curve-dark.webp"><img src="{{r}}img/d-foehn-curve-light.webp" width="680" height="449" loading="lazy" alt="{{alt_sheet_lens}}"></picture></figure>
+      <p class="note">{{sheet_note}}</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="models"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">{{md_eyebrow}}</p>
+    <h2>{{md_title}}</h2>
+  </div>
+  <div class="split">
+    <figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/p-models-dark.webp"><img src="{{r}}img/p-models-light.webp" width="600" height="1333" loading="lazy" alt="{{alt_models}}"></picture></span></figure>
+    <div class="txt"><h3>{{models_title}}</h3>
+      <p><b>{{when}}</b>{{models_when}}</p>
+      <p><b>{{shows}}</b>{{models_shows}}</p></div>
+    <div class="more">
+      <ul class="chips">
+        <li>ICON Seamless</li><li>ICON D2</li><li>ICON EU</li><li>ICON Global</li><li>ECMWF IFS</li><li>GFS Seamless</li><li>AROME HD</li><li>ARPEGE EU</li><li>Best match</li>
+      </ul>
+      <figure class="lens age"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/d-age-dark.webp"><img src="{{r}}img/d-age-light.webp" width="840" height="195" loading="lazy" alt="{{alt_age}}"></picture></figure>
+      <p class="note">{{models_note}}</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="map"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">{{mp_eyebrow}}</p>
+    <h2>{{mp_title}}</h2>
+    <p>{{mp_text}}</p>
+  </div>
+  <div class="grid g4">
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/p-map-dark.webp"><img src="{{r}}img/p-map-light.webp" width="600" height="1333" loading="lazy" alt="{{alt_map}}"></picture></span></figure></div>
+      <div class="txt"><h3>{{map_title}}</h3>
+        <p><b>{{when}}</b>{{map_when}}</p>
+        <p><b>{{shows}}</b>{{map_shows}}</p></div>
+    </article>
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/p-launches-dark.webp"><img src="{{r}}img/p-launches-light.webp" width="600" height="1333" loading="lazy" alt="{{alt_launches}}"></picture></span></figure></div>
+      <div class="txt"><h3>{{launches_title}}</h3>
+        <p><b>{{when}}</b>{{launches_when}}</p>
+        <p><b>{{shows}}</b>{{launches_shows}}</p></div>
+    </article>
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/p-favourites-dark.webp"><img src="{{r}}img/p-favourites-light.webp" width="600" height="1333" loading="lazy" alt="{{alt_favourites}}"></picture></span></figure></div>
+      <div class="txt"><h3>{{fav_title}}</h3>
+        <p><b>{{when}}</b>{{fav_when}}</p>
+        <p><b>{{shows}}</b>{{fav_shows}}</p></div>
+    </article>
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="{{r}}img/p-share-dark.webp"><img src="{{r}}img/p-share-light.webp" width="600" height="1333" loading="lazy" alt="{{alt_share}}"></picture></span></figure></div>
+      <div class="txt"><h3>{{share_title}}</h3>
+        <p><b>{{when}}</b>{{share_when}}</p>
+        <p><b>{{shows}}</b>{{share_shows}}</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="block" id="install"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">{{in_eyebrow}}</p>
+    <h2>{{in_title}}</h2>
+    <p>{{in_text}}</p>
+  </div>
+  <div class="ways">
+    <article class="way">
+      <h3><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="1.8" y="3.2" width="16.4" height="13.6" rx="2.6"/><path d="M1.8 7.4h16.4"/></svg>{{browser_title}}</h3>
+      <p>{{browser_text}}</p>
+      <a class="btn primary" href="https://cloudbasepredictor.github.io/CloudbasePredictor/">{{open_web_app}} <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      <span class="url">cloudbasepredictor.github.io/<wbr>CloudbasePredictor</span>
+    </article>
+    <article class="way">
+      <h3><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="1.6" width="10" height="16.8" rx="2.6"/><path d="M8.6 15.4h2.8"/></svg>{{android_title}}</h3>
+      <div class="store">
+        <a class="badge" href="https://play.google.com/store/apps/details?id=com.cloudbasepredictor"><img src="{{r}}img/badge-play.png" width="181" height="54" loading="lazy" alt="{{alt_badge_play}}"></a>
+        <p><strong>Google Play</strong>{{play_text}}</p>
+        <ol class="steps">
+          <li><a href="https://groups.google.com/g/cloudbase-predictor-testers">
+            <svg viewBox="0 0 160 96" aria-hidden="true"><rect x="14" y="12" width="132" height="72" rx="8" fill="var(--card)"/><circle cx="40" cy="36" r="9" fill="var(--accent)" opacity=".85"/><circle cx="58" cy="36" r="9" fill="var(--accent)" opacity=".55"/><circle cx="76" cy="36" r="9" fill="var(--accent)" opacity=".3"/><rect x="31" y="52" width="60" height="5" rx="2.5" fill="var(--line)"/><rect x="31" y="62" width="38" height="5" rx="2.5" fill="var(--line)"/><rect x="98" y="54" width="40" height="18" rx="9" fill="var(--accent)"/><path d="M112 63h12M118 57v12" stroke="var(--accent-fg)" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>{{play_step_1}}</span></a></li>
+          <li><a href="https://play.google.com/apps/testing/com.cloudbasepredictor">
+            <svg viewBox="0 0 160 96" aria-hidden="true"><rect x="14" y="12" width="132" height="72" rx="8" fill="var(--card)"/><circle cx="42" cy="40" r="13" fill="none" stroke="var(--ok)" stroke-width="3"/><path d="M36 40l4.5 4.5L49 36" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="64" y="31" width="64" height="5" rx="2.5" fill="var(--line)"/><rect x="64" y="42" width="44" height="5" rx="2.5" fill="var(--line)"/><rect x="28" y="60" width="104" height="16" rx="8" fill="var(--accent)"/><rect x="52" y="66" width="56" height="4" rx="2" fill="var(--accent-fg)"/></svg>
+            <span>{{play_step_2}}</span></a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.cloudbasepredictor">
+            <svg viewBox="0 0 160 96" aria-hidden="true"><rect x="14" y="12" width="132" height="72" rx="8" fill="var(--card)"/><image href="{{r}}img/icon-96.png" x="26" y="22" width="30" height="30" clip-path="inset(0 round 7px)"/><rect x="64" y="27" width="62" height="5" rx="2.5" fill="var(--line)"/><rect x="64" y="38" width="40" height="5" rx="2.5" fill="var(--line)"/><rect x="26" y="60" width="108" height="16" rx="8" fill="var(--ok)"/><path d="M80 63v8M76 68l4 4 4-4" fill="none" stroke="var(--card)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>{{play_step_3}}</span></a></li>
+        </ol>
+      </div>
+      <div class="store">
+        <a class="badge" href="https://f-droid.org/packages/com.cloudbasepredictor/"><img src="{{r}}img/badge-fdroid.png" width="181" height="54" loading="lazy" alt="{{alt_badge_fdroid}}"></a>
+        <p><strong>F-Droid</strong>{{fdroid_text}}</p>
+      </div>
+      <div class="store">
+        <a class="badge" href="https://github.com/CloudbasePredictor/CloudbasePredictor/releases/latest"><img src="{{r}}img/badge-github.png" width="181" height="54" loading="lazy" alt="{{alt_badge_github}}"></a>
+        <p><strong>{{github_title}}</strong>{{github_text}}</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="block" id="data"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">{{dt_eyebrow}}</p>
+    <h2>{{dt_title}}</h2>
+    <p>{{dt_text}}</p>
+  </div>
+  <div class="cards">
+    <article><h3>{{data_forecast_title}}</h3><span class="lic">CC BY 4.0</span>
+      <p>{{data_forecast_text}}</p></article>
+    <article><h3>{{data_maps_title}}</h3><span class="lic">ODbL</span>
+      <p>{{data_maps_text}}</p></article>
+    <article><h3>{{data_sites_title}}</h3><span class="lic">CC BY-SA 3.0</span>
+      <p>{{data_sites_text}}</p></article>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <ul>
+    <li><a href="https://github.com/CloudbasePredictor/CloudbasePredictor">{{ft_source}}</a></li>
+    <li><a href="https://cloudbasepredictor.github.io/CloudbasePredictor/privacy/">{{ft_privacy}}</a></li>
+    <li><a href="https://github.com/CloudbasePredictor/CloudbasePredictor/blob/master/LICENSE">{{ft_licence}}</a></li>
+    <li>Telegram: <a href="https://t.me/cloudbasepredictor_en" hreflang="en" lang="en">English</a> · <a href="https://t.me/cloudbasepredictor_ru" hreflang="ru" lang="ru">Русский</a></li>
+  </ul>
+  <small>{{ft_trademark}}</small>
+</div></footer>
+</body>
+</html>

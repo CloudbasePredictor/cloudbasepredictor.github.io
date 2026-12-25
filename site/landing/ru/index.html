@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f9fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06182a" media="(prefers-color-scheme: dark)">
+<title>Cloudbase Predictor: термики, база облаков и ветер для вашего старта</title>
+<meta name="description" content="Бесплатное приложение с открытым кодом для пилотов парапланов, дельтапланов и планёров. Термики, база облаков, ветер, зондирования, фён и порывы для любой точки на карте. Android и веб.">
+<link rel="canonical" href="https://cloudbasepredictor.github.io/landing/ru/">
+<link rel="alternate" hreflang="en" href="https://cloudbasepredictor.github.io/landing/">
+<link rel="alternate" hreflang="ru" href="https://cloudbasepredictor.github.io/landing/ru/">
+<link rel="alternate" hreflang="de" href="https://cloudbasepredictor.github.io/landing/de/">
+<link rel="alternate" hreflang="x-default" href="https://cloudbasepredictor.github.io/landing/">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../img/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cloudbase Predictor">
+<meta property="og:title" content="Cloudbase Predictor: лётный день с одного взгляда">
+<meta property="og:description" content="Бесплатное приложение с открытым кодом для пилотов парапланов, дельтапланов и планёров. Термики, база облаков, ветер, зондирования, фён и порывы для любой точки на карте. Android и веб.">
+<meta property="og:url" content="https://cloudbasepredictor.github.io/landing/ru/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://cloudbasepredictor.github.io/landing/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cloudbase Predictor: термики, база облаков, ветер и зондирования для пилотов парапланов и планёров">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cloudbase Predictor: лётный день с одного взгляда">
+<meta name="twitter:description" content="Бесплатное приложение с открытым кодом для пилотов парапланов, дельтапланов и планёров. Термики, база облаков, ветер, зондирования, фён и порывы для любой точки на карте. Android и веб.">
+<meta name="twitter:image" content="https://cloudbasepredictor.github.io/landing/img/og.jpg">
+<meta name="twitter:image:alt" content="Cloudbase Predictor: термики, база облаков, ветер и зондирования для пилотов парапланов и планёров">
+<link rel="stylesheet" href="../landing.css">
+<script>
+// Language: ?lang= wins and is remembered; otherwise the English page follows a remembered
+// choice or the browser languages. The pages themselves work without this script.
+(function () {
+  var langs = ["en", "ru", "de"], here = "ru", root = "../", key = "cbp-landing-lang";
+  function page(l) { return root + (l === "en" ? "" : l + "/") + location.hash; }
+  var asked = new URLSearchParams(location.search).get("lang"), kept = null;
+  try { kept = localStorage.getItem(key); } catch (e) {}
+  if (asked && langs.indexOf(asked) >= 0) {
+    try { localStorage.setItem(key, asked); } catch (e) {}
+    if (asked !== here) { location.replace(page(asked)); return; }
+    history.replaceState(null, "", location.pathname + location.hash);
+    return;
+  }
+  if (here !== "en") return;
+  var wanted = kept;
+  if (!wanted) {
+    var list = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < list.length; i++) {
+      var code = String(list[i]).slice(0, 2).toLowerCase();
+      if (langs.indexOf(code) >= 0) { wanted = code; break; }
+    }
+  }
+  if (wanted && wanted !== here && langs.indexOf(wanted) >= 0) location.replace(page(wanted));
+})();
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Cloudbase Predictor"><img src="../img/icon-96.png" width="34" height="34" alt=""><span class="name">Cloudbase Predictor</span></a>
+  <nav aria-label="Разделы">
+    <a href="#overview">Обзор</a>
+    <a href="#forecast">Прогноз</a>
+    <a href="#warnings">Опасности</a>
+    <a href="#models">Модели</a>
+    <a href="#map">Карта</a>
+    <a href="#install">Установка</a>
+  </nav>
+  <div class="tools">
+    <details class="lang">
+      <summary aria-label="Язык"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.4 2.3 3.4 5 3.4 8s-1 5.7-3.4 8c-2.4-2.3-3.4-5-3.4-8s1-5.7 3.4-8z"/></svg>RU</summary>
+      <ul>
+        <li><a href="../?lang=en" hreflang="en" lang="en">English</a></li>
+        <li><a href="../ru/?lang=ru" hreflang="ru" lang="ru" aria-current="page">Русский</a></li>
+        <li><a href="../de/?lang=de" hreflang="de" lang="de">Deutsch</a></li>
+      </ul>
+    </details>
+    <a class="btn primary" href="https://cloudbasepredictor.github.io/CloudbasePredictor/"><span class="long">Веб-версия</span><span class="short">Веб</span></a>
+  </div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="copy">
+    <p class="eyebrow">Бесплатно, с открытым кодом · Android и веб</p>
+    <h1>Лётный день <em>с одного взгляда</em></h1>
+    <p class="lead">Cloudbase Predictor превращает прогнозные зондирования в графики для пилотов парапланов, дельтапланов и планёров: когда начинаются термики, как высоко они поднимаются, где образуются кучевые и как ветер меняется с высотой.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://cloudbasepredictor.github.io/CloudbasePredictor/">Открыть веб-версию <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      <a class="btn" href="#install">Установить на Android</a>
+    </div>
+  </div>
+  <div class="art">
+    <figure class="win">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>cloudbasepredictor.github.io/CloudbasePredictor</span></div>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="../img/web-thermic-dark.webp"><img src="../img/web-thermic-light.webp" width="1800" height="1125" fetchpriority="high" alt="Веб-версия на компьютере: прогноз термиков места старта рядом с картой мест старта"></picture>
+    </figure>
+    <figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-wind-dark.webp"><img src="../img/p-wind-light.webp" width="600" height="1333" alt="Приложение на Android с графиком ветра того же места"></picture></span></figure>
+  </div>
+  <ul class="facts">
+    <li>Любая точка на карте</li>
+    <li>9 метеомоделей, до 14 дней</li>
+    <li>Места старта работают без сети</li>
+    <li>Избранное хранится на устройстве</li>
+    <li>9 языков</li>
+  </ul>
+</div></section>
+
+<section class="band" id="overview"><div class="wrap">
+  <div class="duo">
+    <div class="head">
+      <p class="eyebrow">Все ваши места на ближайшие дни</p>
+      <h2>Сразу видно, где и в какой день летать</h2>
+      <p>Один экран сопоставляет сохранённые места с ближайшими днями. Видно, где термики пригодны для полёта, с какого часа и до какой высоты, ещё до того, как вы откроете хоть один график.</p>
+    </div>
+    <div class="vis">
+      <figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-overview-dark.webp"><img src="../img/p-overview-light.webp" width="810" height="1800" loading="lazy" alt="Список сохранённых мест: строка на каждое место, столбец на каждый день, в каждой ячейке полоса пригодных часов термиков"></picture></span></figure>
+    </div>
+    <div class="keys">
+      <ul class="key">
+        <li><span class="kc full" aria-hidden="true"><svg viewBox="0 0 46 10"><rect y="2.5" width="46" height="5" rx="2.5" fill="currentColor" opacity=".26"/><rect x="8" width="30" height="10" rx="3" fill="#5FA739"/></svg><span><b>2.1</b><small> km</small></span></span>
+          <p><b>Полный день</b>Три и больше пригодных часа подряд. Полоса отмечает их между 8 и 20 часами цветом силы термиков; число показывает, как высоко термики поднимаются над местом.</p></li>
+        <li><span class="kc short" aria-hidden="true"><svg viewBox="0 0 46 10"><rect y="2.5" width="46" height="5" rx="2.5" fill="currentColor" opacity=".26"/><rect x="19" width="8" height="10" rx="3" fill="#00A896"/></svg><span>0.9<small> km</small></span></span>
+          <p><b>Короткий день</b>Один или два пригодных часа: хватит на короткий полёт, но не на весь день.</p></li>
+        <li><span class="kc none" aria-hidden="true"><svg viewBox="0 0 46 10"><rect y="2.5" width="46" height="5" rx="2.5" fill="currentColor" opacity=".4"/></svg><span>wind 38</span></span>
+          <p><b>Ни одного пригодного часа</b>Причина одним словом: дождь, ветер с его скоростью, низко, если термики остаются у земли, слабо, если подъём слишком медленный.</p></li>
+      </ul>
+      <p class="tap">Нажмите на ячейку, и откроется прогноз этого места на этот день.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="forecast"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Четыре вида одного прогноза</p>
+    <h2>Термики, ветер, зондирование и облака для выбранной точки</h2>
+    <p>Нажмите на место старта или любую точку на карте. Приложение загрузит модельное зондирование для этой точки с Open-Meteo и покажет его четырьмя способами; любой график можно масштабировать по высоте двумя пальцами.</p>
+  </div>
+  <div class="grid g4">
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-thermic-dark.webp"><img src="../img/p-thermic-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Термики»: цветные ячейки восходящих потоков по часам и высотам с нарисованным сверху кучевым облаком"></picture></span></figure></div>
+      <div class="txt"><h3>Термики и кучевые</h3>
+        <p><b>Когда</b>Планируете день: будет ли летно, с какого часа и как высоко?</p>
+        <p><b>Что видно</b>Силу восходящих потоков для каждого часа и высоты, верхнюю границу термиков и кучевые от базы до верхней границы облака.</p></div>
+    </article>
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-wind-dark.webp"><img src="../img/p-wind-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Ветер»: стрелки со скоростями на цветном поле от земли до верхних уровней"></picture></span></figure></div>
+      <div class="txt"><h3>Ветер на всех высотах</h3>
+        <p><b>Когда</b>Выбираете старт и маршрут: летно ли и наверху?</p>
+        <p><b>Что видно</b>Скорость и направление от 10 м над землёй и выше в течение дня, в цвете, с нулевой изотермой и базой кучевых.</p></div>
+    </article>
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-stuve-dark.webp"><img src="../img/p-stuve-light.webp" width="600" height="1333" loading="lazy" alt="Диаграмма Штюве: температура, точка росы и путь частицы со значениями на выбранной высоте"></picture></span></figure></div>
+      <div class="txt"><h3>Диаграмма Штюве</h3>
+        <p><b>Когда</b>Хотите понять причину прогноза термиков: инверсии, сухие слои, базу кучевых.</p>
+        <p><b>Что видно</b>Температуру, точку росы и путь частицы для любого часа. Нажмите на уровень, чтобы прочитать значения; потяните маркер, чтобы проверить более тёплый старт.</p></div>
+    </article>
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-cloud-dark.webp"><img src="../img/p-cloud-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Облака»: солнце, солнечная радиация, верхняя, средняя и нижняя облачность и дождь по часам"></picture></span></figure></div>
+      <div class="txt"><h3>Облака, солнце и дождь</h3>
+        <p><b>Когда</b>Проверяете, дойдёт ли солнце до склона и когда перестанет.</p>
+        <p><b>Что видно</b>Нижнюю, среднюю и верхнюю облачность, солнце, солнечную радиацию у земли, вероятность и количество осадков.</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="warnings"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Причины остаться на земле</p>
+    <h2>Фён, грозы и порывы отмечены прямо на графиках</h2>
+    <p>Важные часы отмечены там, куда вы и так смотрите, чтобы сильный день не скрыл опасный. Отсутствие отметки не значит, что безопасно.</p>
+  </div>
+  <div class="grid g3">
+    <article class="feat" style="--ly:77%">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-foehn-dark.webp"><img src="../img/p-foehn-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Термики» с полосой фёна под графиком"></picture></span></figure>
+        <a class="lens" href="#foehn-sheet" aria-label="Нажмите на полосу: кривая давления"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/d-foehn-dark.webp"><img src="../img/d-foehn-light.webp" width="680" height="135" loading="lazy" alt="Полоса фёна крупно: часы, когда фён возможен, вероятен и сильный"></picture></a></div>
+      <div class="txt"><h3>Фён в Альпах</h3>
+        <p><b>Когда</b>Растёт разница давления через главный хребет Альп.</p>
+        <p><b>Что видно</b>Полосу под графиком с часами, когда фён возможен, вероятен или сильный, и такую же отметку на вкладках дней. За пределами Альп ничего не появляется.</p>
+        <a class="go" href="#foehn-sheet">Нажмите на полосу: кривая давления ↓</a></div>
+    </article>
+    <article class="feat" style="--ly:88%">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-storm-dark.webp"><img src="../img/p-storm-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Термики» в день, когда кучевая башня растёт от верхней границы термиков за верх графика"></picture></span></figure>
+        <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/d-storm-dark.webp"><img src="../img/d-storm-light.webp" width="680" height="182" loading="lazy" alt="Панель выбранного часа крупно: ограничение — дождь, слой облаков 3,3–10,9 км, CAPE 1750"></picture></figure></div>
+      <div class="txt"><h3>Угроза грозы</h3>
+        <p><b>Когда</b>Тёплые влажные дни, когда кучевые продолжают расти после полудня.</p>
+        <p><b>Что видно</b>Облако от базы до верхней границы, так что башня заметна за несколько часов. Нажмите на час, чтобы увидеть слой облаков, CAPE и то, что ограничивает термики; вид «Облака» добавляет вероятность и количество осадков.</p></div>
+    </article>
+    <article class="feat" style="--ly:79%">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-gusts-dark.webp"><img src="../img/p-gusts-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Ветер» с полосой порывов под строкой ветра на 10 м"></picture></span></figure>
+        <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/d-gusts-dark.webp"><img src="../img/d-gusts-light.webp" width="680" height="176" loading="lazy" alt="Полоса порывов крупно с точным порывом выбранного часа"></picture></figure></div>
+      <div class="txt"><h3>Порывы у земли</h3>
+        <p><b>Когда</b>Решаете, справитесь ли со стартом и посадкой.</p>
+        <p><b>Что видно</b>Тонкую полосу под строкой ветра на 10 м, окрашенную по прогнозу порывов каждого часа. Нажмите на строку, чтобы увидеть точное значение.</p></div>
+    </article>
+  </div>
+  <div class="split sheet" id="foehn-sheet">
+    <figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-foehn-sheet-dark.webp"><img src="../img/p-foehn-sheet-light.webp" width="600" height="1333" loading="lazy" alt="Панель фёна поверх прогноза: южный фён с его часами, кривая разницы давления на ближайшие дни, сторона хребта и расстояние до него"></picture></span></figure>
+    <div class="txt"><h3>Панель фёна: давление через хребет</h3>
+      <p><b>Когда</b>Вы нажали на полосу фёна и хотите знать, насколько он усилится и когда закончится.</p>
+      <p><b>Что видно</b>Южный или северный фён с его часами на сегодня и кривую разницы давления на уровне моря через главный хребет на ближайшие дни, на фоне полос «возможен», «вероятен» и «сильный». Ниже: с какой стороны хребта находится место и как далеко от него.</p></div>
+    <div class="more">
+      <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/d-foehn-curve-dark.webp"><img src="../img/d-foehn-curve-light.webp" width="680" height="449" loading="lazy" alt="Разница давления между Больцано и Инсбруком за пять дней с полосами «возможен», «вероятен» и «сильный»"></picture></figure>
+      <p class="note">Оценка сравнивает давление ICON двух станций, например Больцано и Инсбрука. Она описывает поток над Альпами, а не то, дойдёт ли фён до конкретной долины.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="models"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Метеомодели</p>
+    <h2>Сравнивайте модели и смотрите, насколько свеж прогон</h2>
+  </div>
+  <div class="split">
+    <figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-models-dark.webp"><img src="../img/p-models-light.webp" width="600" height="1333" loading="lazy" alt="Список моделей поверх прогноза"></picture></span></figure>
+    <div class="txt"><h3>Выбор модели и возраст прогона</h3>
+      <p><b>Когда</b>Модели расходятся, или вы не знаете, вышел ли уже новый прогон.</p>
+      <p><b>Что видно</b>Те же графики по другой модели одним нажатием. Если модель не покрывает место, приложение переключится на ту, что покрывает, и скажет, на какую. Прогноз старше последнего прогона модели отмечен его возрастом.</p></div>
+    <div class="more">
+      <ul class="chips">
+        <li>ICON Seamless</li><li>ICON D2</li><li>ICON EU</li><li>ICON Global</li><li>ECMWF IFS</li><li>GFS Seamless</li><li>AROME HD</li><li>ARPEGE EU</li><li>Best match</li>
+      </ul>
+      <figure class="lens age"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/d-age-dark.webp"><img src="../img/d-age-light.webp" width="840" height="195" loading="lazy" alt="Окно справки со временем прогона модели и временем загрузки"></picture></figure>
+      <p class="note">Прогноз до 14 дней, в зависимости от модели. Последний прогноз места можно прочитать и без сети.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="map"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Карта и места</p>
+    <h2>Найдите старт, сохраните свои места, поделитесь ими</h2>
+    <p>Места старта ParaglidingEarth есть на карте и встроены в приложение для Android, так что они доступны и без сети.</p>
+  </div>
+  <div class="grid g4">
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-map-dark.webp"><img src="../img/p-map-light.webp" width="600" height="1333" loading="lazy" alt="Карта с флажками мест старта, строкой поиска и кнопками избранного, недавних мест и мест старта"></picture></span></figure></div>
+      <div class="txt"><h3>Карта</h3>
+        <p><b>Когда</b>Вы открываете приложение дома или на незнакомом месте.</p>
+        <p><b>Что видно</b>Места старта флажками и избранное звёздочками на карте улиц, рельефа или спутниковых снимков. Найдите место или нажмите на любую точку, чтобы получить прогноз.</p></div>
+    </article>
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-launches-dark.webp"><img src="../img/p-launches-light.webp" width="600" height="1333" loading="lazy" alt="Список мест старта у центра карты с высотой и подходящими направлениями ветра"></picture></span></figure></div>
+      <div class="txt"><h3>Места старта рядом</h3>
+        <p><b>Когда</b>Ищете старт под сегодняшнее направление ветра.</p>
+        <p><b>Что видно</b>Места вокруг центра карты или вокруг вас, у каждого высота старта, рабочие направления ветра и расстояние.</p></div>
+    </article>
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-favourites-dark.webp"><img src="../img/p-favourites-light.webp" width="600" height="1333" loading="lazy" alt="Список избранного в панели поверх карты"></picture></span></figure></div>
+      <div class="txt"><h3>Избранное</h3>
+        <p><b>Когда</b>Вы летаете на нескольких знакомых местах и проверяете их каждый вечер.</p>
+        <p><b>Что видно</b>Сохранённые места, места старта или любую точку по координатам, каждое в одном нажатии от прогноза. Приложение может открываться с этого списка.</p></div>
+    </article>
+    <article class="feat">
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-share-dark.webp"><img src="../img/p-share-light.webp" width="600" height="1333" loading="lazy" alt="Окно «Поделиться избранным» с QR-кодом и кнопкой ссылки"></picture></span></figure></div>
+      <div class="txt"><h3>Поделиться ссылкой или QR-кодом</h3>
+        <p><b>Когда</b>Переходите на новый телефон или отдаёте свои места другому пилоту.</p>
+        <p><b>Что видно</b>Одна ссылка или QR-код с названиями и координатами вашего избранного. Другой телефон или веб-версия предложит их добавить.</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="block" id="install"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Установка</p>
+    <h2>В браузере сразу, на Android из удобного вам магазина</h2>
+    <p>Все функции бесплатны во всех вариантах, и самому приложению не нужен аккаунт.</p>
+  </div>
+  <div class="ways">
+    <article class="way">
+      <h3><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="1.8" y="3.2" width="16.4" height="13.6" rx="2.6"/><path d="M1.8 7.4h16.4"/></svg>В браузере</h3>
+      <p>То же приложение во вкладке браузера, на телефоне или компьютере. Ничего не нужно устанавливать; избранное хранится в браузере.</p>
+      <a class="btn primary" href="https://cloudbasepredictor.github.io/CloudbasePredictor/">Открыть веб-версию <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      <span class="url">cloudbasepredictor.github.io/<wbr>CloudbasePredictor</span>
+    </article>
+    <article class="way">
+      <h3><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="1.6" width="10" height="16.8" rx="2.6"/><path d="M8.6 15.4h2.8"/></svg>На Android</h3>
+      <div class="store">
+        <a class="badge" href="https://play.google.com/store/apps/details?id=com.cloudbasepredictor"><img src="../img/badge-play.png" width="181" height="54" loading="lazy" alt="Доступно в Google Play"></a>
+        <p><strong>Google Play</strong>Пока закрытое тестирование, открытое для всех. Три шага с одним аккаунтом Google:</p>
+        <ol class="steps">
+          <li><a href="https://groups.google.com/g/cloudbase-predictor-testers">
+            <svg viewBox="0 0 160 96" aria-hidden="true"><rect x="14" y="12" width="132" height="72" rx="8" fill="var(--card)"/><circle cx="40" cy="36" r="9" fill="var(--accent)" opacity=".85"/><circle cx="58" cy="36" r="9" fill="var(--accent)" opacity=".55"/><circle cx="76" cy="36" r="9" fill="var(--accent)" opacity=".3"/><rect x="31" y="52" width="60" height="5" rx="2.5" fill="var(--line)"/><rect x="31" y="62" width="38" height="5" rx="2.5" fill="var(--line)"/><rect x="98" y="54" width="40" height="18" rx="9" fill="var(--accent)"/><path d="M112 63h12M118 57v12" stroke="var(--accent-fg)" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>Вступите в группу тестировщиков</span></a></li>
+          <li><a href="https://play.google.com/apps/testing/com.cloudbasepredictor">
+            <svg viewBox="0 0 160 96" aria-hidden="true"><rect x="14" y="12" width="132" height="72" rx="8" fill="var(--card)"/><circle cx="42" cy="40" r="13" fill="none" stroke="var(--ok)" stroke-width="3"/><path d="M36 40l4.5 4.5L49 36" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="64" y="31" width="64" height="5" rx="2.5" fill="var(--line)"/><rect x="64" y="42" width="44" height="5" rx="2.5" fill="var(--line)"/><rect x="28" y="60" width="104" height="16" rx="8" fill="var(--accent)"/><rect x="52" y="66" width="56" height="4" rx="2" fill="var(--accent-fg)"/></svg>
+            <span>Станьте тестировщиком</span></a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.cloudbasepredictor">
+            <svg viewBox="0 0 160 96" aria-hidden="true"><rect x="14" y="12" width="132" height="72" rx="8" fill="var(--card)"/><image href="../img/icon-96.png" x="26" y="22" width="30" height="30" clip-path="inset(0 round 7px)"/><rect x="64" y="27" width="62" height="5" rx="2.5" fill="var(--line)"/><rect x="64" y="38" width="40" height="5" rx="2.5" fill="var(--line)"/><rect x="26" y="60" width="108" height="16" rx="8" fill="var(--ok)"/><path d="M80 63v8M76 68l4 4 4-4" fill="none" stroke="var(--card)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Установите из Google Play</span></a></li>
+        </ol>
+      </div>
+      <div class="store">
+        <a class="badge" href="https://f-droid.org/packages/com.cloudbasepredictor/"><img src="../img/badge-fdroid.png" width="181" height="54" loading="lazy" alt="Доступно в F-Droid"></a>
+        <p><strong>F-Droid</strong>F-Droid собирает его из опубликованного исходного кода.</p>
+      </div>
+      <div class="store">
+        <a class="badge" href="https://github.com/CloudbasePredictor/CloudbasePredictor/releases/latest"><img src="../img/badge-github.png" width="181" height="54" loading="lazy" alt="Доступно на GitHub"></a>
+        <p><strong>APK из GitHub Releases</strong>Подписанный APK каждого выпуска для установки вручную.</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="block" id="data"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Источники данных и лицензии</p>
+    <h2>На открытых данных</h2>
+    <p>Приложение обращается напрямую к этим публичным сервисам. Между вами и данными нет собственного сервера.</p>
+  </div>
+  <div class="cards">
+    <article><h3>Прогнозы: Open-Meteo</h3><span class="lic">CC BY 4.0</span>
+      <p>Метеоданные <a href="https://open-meteo.com/">Open-Meteo.com</a>: зондирования по уровням давления из ICON, ECMWF IFS, GFS, AROME и ARPEGE.</p></article>
+    <article><h3>Карты: OpenStreetMap</h3><span class="lic">ODbL</span>
+      <p>Тайлы <a href="https://openfreemap.org/">OpenFreeMap</a> на <a href="https://openmaptiles.org/">OpenMapTiles</a>, © <a href="https://www.openstreetmap.org/copyright">участники OpenStreetMap</a>. Другие слои: <a href="https://opentopomap.org/about">OpenTopoMap</a> (CC BY-SA), <a href="https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api">NASA GIBS</a> и Esri World Imagery.</p></article>
+    <article><h3>Места старта: ParaglidingEarth</h3><span class="lic">CC BY-SA 3.0</span>
+      <p>Данные о местах старта от участников <a href="https://paragliding.earth/">ParaglidingEarth</a>, еженедельно копируются на сайт проекта и встроены в приложение для Android.</p></article>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <ul>
+    <li><a href="https://github.com/CloudbasePredictor/CloudbasePredictor">Исходный код</a></li>
+    <li><a href="https://cloudbasepredictor.github.io/CloudbasePredictor/privacy/">Политика конфиденциальности</a></li>
+    <li><a href="https://github.com/CloudbasePredictor/CloudbasePredictor/blob/master/LICENSE">Лицензия: GPL-3.0-or-later</a></li>
+    <li>Telegram: <a href="https://t.me/cloudbasepredictor_en" hreflang="en" lang="en">English</a> · <a href="https://t.me/cloudbasepredictor_ru" hreflang="ru" lang="ru">Русский</a></li>
+  </ul>
+  <small>Google Play и логотип Google Play являются товарными знаками Google LLC.</small>
+</div></footer>
+</body>
+</html>
