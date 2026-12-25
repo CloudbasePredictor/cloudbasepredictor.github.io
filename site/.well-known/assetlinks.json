@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cloudbasepredictor",
+      "sha256_cert_fingerprints": [
+        "46:AE:2B:89:41:55:86:8C:27:9A:F6:14:A4:88:DA:C3:B9:0E:BC:37:FF:FF:53:07:B7:D7:94:62:FF:F4:A0:DE",
+        "F2:CC:B3:EC:3D:51:D4:0D:8F:26:13:79:B1:BD:8B:C1:EA:9B:C7:F2:35:3F:96:73:C1:A1:6C:2C:0C:B4:E2:26"
+      ]
+    }
+  }
+]
