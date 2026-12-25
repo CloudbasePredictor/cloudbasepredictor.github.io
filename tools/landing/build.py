@@ -15,6 +15,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent.parent / "site" / "landing"
 SITE = "https://cloudbasepredictor.github.io/landing/"
 LANGS = ["en", "ru", "de"]  # the first one is the default and lives at /landing/
+SWITCHER_ORDER = ["en", "de", "ru"]  # as on heyvasily.com
 ATTRIBUTE_KEYS = {"title", "og_title", "description", "og_image_alt", "nav_label", "foehn_go"}
 
 
@@ -31,7 +32,6 @@ def render(template, lang, strings):
         r=root,
         site=SITE,
         canonical=SITE + page_dir(lang),
-        lang_code=lang.upper(),
         hreflang="\n".join(
             [f'<link rel="alternate" hreflang="{l}" href="{SITE}{page_dir(l)}">' for l in LANGS]
             + [f'<link rel="alternate" hreflang="x-default" href="{SITE}">']
@@ -41,11 +41,12 @@ def render(template, lang, strings):
             for l in LANGS
             if l != lang
         ),
-        switcher="\n".join(
-            f'        <li><a href="{root}{page_dir(l)}?lang={l}" hreflang="{l}" lang="{l}"'
+        switcher="".join(
+            f'<a href="{root}{page_dir(l)}?lang={l}" hreflang="{l}" lang="{l}"'
+            f' title="{html.escape(strings[l]["lang_name"])}"'
             + (' aria-current="page"' if l == lang else "")
-            + f">{html.escape(strings[l]['lang_name'])}</a></li>"
-            for l in LANGS
+            + f">{l.upper()}</a>"
+            for l in SWITCHER_ORDER
         ),
     )
     used = set()
