@@ -96,7 +96,7 @@
   <div class="art">
     <figure class="win">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>cloudbasepredictor.github.io/CloudbasePredictor</span></div>
-      <picture><source media="(prefers-color-scheme: dark)" srcset="../img/web-thermic-dark.webp"><img src="../img/web-thermic-light.webp" width="1800" height="1125" fetchpriority="high" alt="Веб-версия на компьютере: прогноз термичности места старта с кучевой башней и пунктирными отметками возможных кучевых рядом с картой мест старта"></picture>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="../img/web-thermic-dark.webp"><img src="../img/web-thermic-light.webp" width="1800" height="1125" fetchpriority="high" alt="Веб-версия на компьютере: прогноз термичности места старта с кучевой башней и пунктирными отметками возможных кучевых рядом с картой со строкой поиска и местами старта"></picture>
     </figure>
     <figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-overview-dark.webp"><img src="../img/p-overview-light.webp" width="810" height="1800" alt="Приложение на Android с обзором сохранённых мест по дням"></picture></span></figure>
   </div>
@@ -175,16 +175,16 @@
   </div>
   <div class="grid g3">
     <article class="feat" style="--ly:77%">
-      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-foehn-dark.webp"><img src="../img/p-foehn-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Термичность» с полосой фёна под графиком"></picture></span></figure>
-        <a class="lens" href="#foehn-sheet" aria-label="Нажмите на полосу: кривая давления"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/d-foehn-dark.webp"><img src="../img/d-foehn-light.webp" width="680" height="135" loading="lazy" alt="Полоса фёна крупно: часы, когда фён возможен, вероятен и сильный"></picture></a></div>
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-foehn-dark.webp"><img src="../img/p-foehn-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Термичность» с полосой фёна под графиком и меткой 7/10 на вкладке дня"></picture></span></figure>
+        <a class="lens" href="#foehn-sheet" aria-label="Нажмите на полосу: числа и кривая давления"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/d-foehn-dark.webp"><img src="../img/d-foehn-light.webp" width="680" height="135" loading="lazy" alt="Полоса фёна крупно: утром опасный фён с числом 7/10, затем вероятен и возможен"></picture></a></div>
       <div class="txt"><h3>Фён в Альпах</h3>
         <p><b>Когда</b>Растёт разница давления через главный хребет Альп.</p>
-        <p><b>Что видно</b>Полосу под графиком с часами, когда фён возможен, вероятен или сильный, и такую же отметку на вкладках дней. Отметки фёна показываются только для Альп.</p>
-        <a class="go" href="#foehn-sheet">Нажмите на полосу: кривая давления ↓</a></div>
+        <p><b>Что видно</b>Полосу под графиком с часами, когда фён возможен, вероятен или опасен, и метку на вкладках дней. Рядом с главным хребтом они показывают и то, в скольких из 10 таких дней фён доходил до долины. Отметки фёна показываются только для Альп.</p>
+        <a class="go" href="#foehn-sheet">Нажмите на полосу: числа и кривая давления ↓</a></div>
     </article>
     <article class="feat" style="--ly:88%">
       <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-storm-dark.webp"><img src="../img/p-storm-light.webp" width="600" height="1333" loading="lazy" alt="Вид «Термичность» в день, когда кучевая башня растёт от верхней границы термиков за верх графика"></picture></span></figure>
-        <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/d-storm-dark.webp"><img src="../img/d-storm-light.webp" width="680" height="112" loading="lazy" alt="Панель выбранного часа крупно: слой облаков 3,3–10,9 км, CAPE 1750"></picture></figure></div>
+        <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/d-storm-dark.webp"><img src="../img/d-storm-light.webp" width="680" height="112" loading="lazy" alt="Панель выбранного часа крупно: слой облаков 3,2–9,7 км, CAPE 500"></picture></figure></div>
       <div class="txt"><h3>Угроза грозы</h3>
         <p><b>Когда</b>Тёплые влажные дни, когда кучевые продолжают расти после полудня.</p>
         <p><b>Что видно</b>Облако от базы до верхней границы, так что растущую башню легко заметить. Нажмите на час, чтобы увидеть слой облаков и CAPE; вид «Облачность» добавляет вероятность и количество осадков.</p></div>
@@ -199,13 +199,13 @@
     </article>
   </div>
   <div class="split sheet" id="foehn-sheet">
-    <figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-foehn-sheet-dark.webp"><img src="../img/p-foehn-sheet-light.webp" width="600" height="1333" loading="lazy" alt="Панель фёна поверх прогноза: южный фён с его часами, кривая разницы давления на ближайшие дни, сторона хребта и расстояние до него"></picture></span></figure>
-    <div class="txt"><h3>Панель фёна: давление через хребет</h3>
+    <figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-foehn-sheet-dark.webp"><img src="../img/p-foehn-sheet-light.webp" width="600" height="1333" loading="lazy" alt="Панель фёна поверх прогноза: вероятен опасный южный фён с его часами, две шкалы из десяти делений для фёна в долине и опасности на посадке, кривая разницы давления за пять дней, сторона хребта и расстояние до него"></picture></span></figure>
+    <div class="txt"><h3>Панель фёна: числа и давление</h3>
       <p><b>Когда</b>Вы нажали на полосу фёна и хотите знать, насколько он усилится и когда закончится.</p>
-      <p><b>Что видно</b>Южный или северный фён с его часами на сегодня и кривую разницы давления на уровне моря через главный хребет на ближайшие дни, на фоне полос «возможен», «вероятен» и «сильный». Ниже: с какой стороны хребта находится место и как далеко от него.</p></div>
+      <p><b>Что видно</b>Южный или северный фён с его часами и две шкалы из десяти делений: в скольких из 10 таких дней фён доходил до долины и в скольких было опасно на посадке. Ниже: разницу давления на уровне моря через главный хребет за пять дней на фоне полос «возможен», «вероятен» и «опасный», сторону хребта, с которой находится место, и расстояние до него.</p></div>
     <div class="more">
-      <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/d-foehn-curve-dark.webp"><img src="../img/d-foehn-curve-light.webp" width="680" height="449" loading="lazy" alt="Разница давления между Больцано и Инсбруком за пять дней с полосами «возможен», «вероятен» и «сильный»"></picture></figure>
-      <p class="note">Оценка сравнивает давление ICON двух станций, например Больцано и Инсбрука. Она описывает поток над Альпами, а не то, дойдёт ли фён до конкретной долины.</p>
+      <figure class="lens"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/d-foehn-curve-dark.webp"><img src="../img/d-foehn-curve-light.webp" width="680" height="449" loading="lazy" alt="Разница давления между Лугано и Цюрихом (Клотен) за пять дней с полосами «возможен», «вероятен» и «опасный»"></picture></figure>
+      <p class="note">Оценка сравнивает давление ICON двух станций, например Лугано и Цюриха. Числа подсчитаны на долинных станциях зоны за 2024–2026 годы; отдельные долины различаются.</p>
     </div>
   </div>
 </div></section>
@@ -222,7 +222,7 @@
       <p><b>Что видно</b>Те же графики по другой модели одним нажатием. Если модель не покрывает место, приложение переключится на ту, что покрывает, и скажет, на какую. Прогноз старше последнего прогона модели отмечен его возрастом.</p></div>
     <div class="more">
       <ul class="chips">
-        <li>ICON Seamless</li><li>ICON D2</li><li>ICON EU</li><li>ICON Global</li><li>ECMWF IFS</li><li>GFS Seamless</li><li>AROME HD</li><li>ARPEGE EU</li><li>Best match</li>
+        <li>ICON Seamless</li><li>ICON D2</li><li>ICON EU</li><li>ICON Global</li><li>ECMWF IFS</li><li>GFS Seamless</li><li>AROME Seamless</li><li>ARPEGE EU</li><li>Best Effort</li>
       </ul>
       <figure class="lens age"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/d-age-dark.webp"><img src="../img/d-age-light.webp" width="840" height="195" loading="lazy" alt="Окно справки со временем прогона модели и временем загрузки"></picture></figure>
       <p class="note">Прогноз до 14 дней, в зависимости от модели. Последний прогноз места можно прочитать и без сети.</p>
@@ -238,10 +238,10 @@
   </div>
   <div class="grid g4">
     <article class="feat">
-      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-map-dark.webp"><img src="../img/p-map-light.webp" width="600" height="1333" loading="lazy" alt="Карта с флажками мест старта, строкой поиска и кнопками избранного, недавних мест и мест старта"></picture></span></figure></div>
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-map-dark.webp"><img src="../img/p-map-light.webp" width="600" height="1333" loading="lazy" alt="Карта с флажками мест старта, избранным жёлтого цвета, вашим местоположением, строкой поиска и кнопками избранного, недавних мест и мест старта"></picture></span></figure></div>
       <div class="txt"><h3>Карта</h3>
         <p><b>Когда</b>Вы открываете приложение дома или на незнакомом месте.</p>
-        <p><b>Что видно</b>Места старта флажками и избранное звёздочками на карте улиц, рельефа или спутниковых снимков. Найдите место или нажмите на любую точку, чтобы получить прогноз.</p></div>
+        <p><b>Что видно</b>Места старта флажками и избранное жёлтым цветом на карте улиц, рельефа или спутниковых снимков. Найдите населённый пункт, место старта или избранное, нажмите на любую точку или посмотрите, где вы, кнопкой «Рядом со мной».</p></div>
     </article>
     <article class="feat">
       <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-launches-dark.webp"><img src="../img/p-launches-light.webp" width="600" height="1333" loading="lazy" alt="Список мест старта у центра карты с высотой и подходящими направлениями ветра"></picture></span></figure></div>
@@ -250,10 +250,10 @@
         <p><b>Что видно</b>Места вокруг центра карты или вокруг вас, у каждого высота старта, рабочие направления ветра и расстояние.</p></div>
     </article>
     <article class="feat">
-      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-favourites-dark.webp"><img src="../img/p-favourites-light.webp" width="600" height="1333" loading="lazy" alt="Список избранного в панели поверх карты"></picture></span></figure></div>
+      <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-favourites-dark.webp"><img src="../img/p-favourites-light.webp" width="600" height="1333" loading="lazy" alt="Список избранного в панели поверх карты, ближайшие сверху: для каждого места и дня полоса пригодных часов термиков с высотой или причина, почему их нет"></picture></span></figure></div>
       <div class="txt"><h3>Избранное</h3>
         <p><b>Когда</b>Вы летаете на нескольких знакомых местах и проверяете их каждый вечер.</p>
-        <p><b>Что видно</b>Сохранённые места, места старта или любую точку по координатам, каждое в одном нажатии от прогноза. Приложение может открываться с этого списка.</p></div>
+        <p><b>Что видно</b>Ближайшие дни всех ваших мест рядом, при желании сначала самые близкие: когда и до какой высоты термики пригодны или что мешает. Места, которые вы открывали последними, лежат в «Недавних». Приложение может открываться с этого списка.</p></div>
     </article>
     <article class="feat">
       <div class="shot"><figure class="phone"><span class="bz"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/p-share-dark.webp"><img src="../img/p-share-light.webp" width="600" height="1333" loading="lazy" alt="Окно «Поделиться избранным» с QR-кодом и кнопкой ссылки"></picture></span></figure></div>
@@ -310,7 +310,7 @@
   <div class="head">
     <p class="eyebrow">Источники данных и лицензии</p>
     <h2>На открытых данных</h2>
-    <p>Приложение обращается напрямую к этим публичным сервисам и к этому сайту за еженедельной копией мест старта. Между вами и данными прогнозов и карт нет сервера проекта.</p>
+    <p>Приложение обращается напрямую к этим публичным сервисам и к этому сайту за копией мест старта и высотами рельефа. Между вами и данными прогнозов и карт нет сервера проекта.</p>
   </div>
   <div class="cards">
     <article><h3>Прогнозы: Open-Meteo</h3><span class="lic">CC BY 4.0</span>
@@ -318,7 +318,11 @@
     <article><h3>Карты: OpenStreetMap</h3><span class="lic">ODbL</span>
       <p>Тайлы <a href="https://openfreemap.org/">OpenFreeMap</a> на <a href="https://openmaptiles.org/">OpenMapTiles</a>, © <a href="https://www.openstreetmap.org/copyright">участники OpenStreetMap</a>. Другие слои: <a href="https://opentopomap.org/about">OpenTopoMap</a> (CC BY-SA), <a href="https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api">NASA GIBS</a> и Esri World Imagery.</p></article>
     <article><h3>Места старта: ParaglidingEarth</h3><span class="lic">CC BY-SA 3.0</span>
-      <p>Данные о местах старта от участников <a href="https://paragliding.earth/">ParaglidingEarth</a>, еженедельно копируются на сайт проекта и встроены в приложение для Android.</p></article>
+      <p>Данные о местах старта от участников <a href="https://paragliding.earth/">ParaglidingEarth</a>, с копией на сайте проекта и в приложении для Android.</p></article>
+    <article><h3>Поиск населённых пунктов: Open-Meteo</h3><span class="lic">CC BY 4.0</span>
+      <p>Названия населённых пунктов в поиске на карте даёт <a href="https://open-meteo.com/en/docs/geocoding-api">API геокодирования Open-Meteo</a> на данных <a href="https://www.geonames.org/">GeoNames</a>.</p></article>
+    <article><h3>Высоты рельефа: Copernicus</h3><span class="lic">GLO-90</span>
+      <p><a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">Copernicus DEM GLO-90</a>, приложение читает их с <a href="https://cloudbasepredictor.github.io/terrain-grid/">собственного сайта проекта</a>; <span lang="en">produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM™-90.</span></p></article>
   </div>
 </div></section>
 </main>
