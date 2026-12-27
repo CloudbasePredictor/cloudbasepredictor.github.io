@@ -51,7 +51,7 @@
   "wind_title": "Wind at every height",
   "wind_when": "Choosing the launch and the route: how strong is the wind higher up?",
   "wind_shows": "Speed and direction from 10 m above the ground upwards through the day, colour-coded, with the freezing level and the cumulus base.",
-  "alt_stuve": "Stüve diagram at noon: temperature, dew point and parcel path, the cumulus base as a dashed line and the wind at each height",
+  "alt_stuve": "Stüve diagram at noon: temperature, dew point and parcel path, the cumulus base as a dashed line, the wind at each height and the values at a tapped level",
   "stuve_title": "Stüve diagram",
   "stuve_when": "You want the reason behind the thermal forecast: inversions, dry layers, the cumulus base.",
   "stuve_shows": "The sounding as a thermodynamic diagram that many pilots call Stüve (strictly speaking, ours is a Skew-T log-P): temperature, dew point and the parcel path for any hour. Tap a level to read its values; drag the handle to try a warmer start.",
