@@ -54,7 +54,7 @@
   "alt_stuve": "Stüve-Diagramm: Temperatur, Taupunkt und Paketweg mit den Werten in einer gewählten Höhe",
   "stuve_title": "Stüve-Diagramm",
   "stuve_when": "Du willst den Grund hinter der Thermikvorhersage sehen: Inversionen, trockene Schichten, die Cumulusbasis.",
-  "stuve_shows": "Der Temp als thermodynamisches Diagramm (Stüve; in der App-Hilfe Skew-T-log-P): Temperatur, Taupunkt und Paketweg für jede Stunde. Tippe auf eine Höhe, um ihre Werte zu lesen; zieh den Griff, um einen wärmeren Start zu testen.",
+  "stuve_shows": "Der Temp als thermodynamisches Diagramm, das viele Piloten Stüve nennen (genau genommen ist es bei uns ein Skew-T-log-P-Diagramm): Temperatur, Taupunkt und Paketweg für jede Stunde. Tippe auf eine Höhe, um ihre Werte zu lesen; zieh den Griff, um einen wärmeren Start zu testen.",
   "alt_cloud": "Wolkenansicht: Sonnenschein, Globalstrahlung, hohe, mittlere und tiefe Bewölkung und Regen pro Stunde",
   "cloud_title": "Wolken, Sonne und Regen",
   "cloud_when": "Du prüfst, ob die Sonne den Hang erreicht und wann sie verschwindet.",

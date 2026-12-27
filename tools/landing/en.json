@@ -54,7 +54,7 @@
   "alt_stuve": "Stüve diagram: temperature, dew point and parcel path with the values at a selected height",
   "stuve_title": "Stüve diagram",
   "stuve_when": "You want the reason behind the thermal forecast: inversions, dry layers, the cumulus base.",
-  "stuve_shows": "The sounding as a thermodynamic diagram (Stüve; Skew-T log-P in the app help): temperature, dew point and the parcel path for any hour. Tap a level to read its values; drag the handle to try a warmer start.",
+  "stuve_shows": "The sounding as a thermodynamic diagram that many pilots call Stüve (strictly speaking, ours is a Skew-T log-P): temperature, dew point and the parcel path for any hour. Tap a level to read its values; drag the handle to try a warmer start.",
   "alt_cloud": "Cloud view: sunshine, solar radiation, high, mid and low cloud cover and rain per hour",
   "cloud_title": "Clouds, sun and rain",
   "cloud_when": "Checking whether the sun reaches the slope, and when it stops.",
