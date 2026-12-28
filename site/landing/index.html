@@ -71,6 +71,7 @@
     <a href="#forecast">Forecast</a>
     <a href="#warnings">Warnings</a>
     <a href="#models">Models</a>
+    <a href="#accuracy">Accuracy</a>
     <a href="#map">Map</a>
     <a href="#install">Install</a>
   </nav>
@@ -228,6 +229,23 @@
       <p class="note">Forecasts of up to 14 days, depending on the model. The last forecast of a place stays readable without a signal.</p>
     </div>
   </div>
+</div></section>
+
+<section class="block" id="accuracy"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Checked against measurements</p>
+    <h2>How accurate the forecast is</h2>
+    <p>The app takes the air layers, the sun and the ground warmth from the weather model, adds the terrain around the place, and calculates when thermals start, how strong they get and how high they go. This is how close it comes to real measurements.</p>
+  </div>
+  <ul class="cards accuracy">
+    <li><h3>Thermal top</h3><p class="num">300–400 m</p><p>Average error against 377 weather balloons in Europe and the USA and paraglider flights at 15 places in the Swiss Alps.</p></li>
+    <li><h3>Thermal strength</h3><p class="num">0.5 m/s</p><p>Average error against the climbs of paraglider pilots in the Swiss Alps.</p></li>
+    <li><h3>Cloud base</h3><p class="num">170 m</p><p>Typical error where the chart draws a base and airports report cumulus: 25 airports in Europe and the USA.</p></li>
+    <li><h3>Wind at 10 m</h3><p class="num">5–6 km/h</p><p>Average error one day ahead, on plains, coasts and in valleys: 131 stations around the world. On ridges and summits about 15 km/h, and the real wind is mostly stronger.</p></li>
+    <li><h3>Days with strong wind</h3><p class="num">2 of 3</p><p>are forecast one day ahead. Of the days forecast as strong, about 6 in 10 turn out so. Strong means gusts from 40 km/h or wind from 30 km/h.</p></li>
+    <li><h3>Foehn in the Alps</h3><p class="num">8 of 10</p><p>foehn days in the Swiss Alps and Tyrol get a mark, by 91 valley stations. On days without foehn the mark appears about once in five.</p></li>
+  </ul>
+  <p class="note"><b>How we check.</b> We take forecasts of past days and compare them with what balloons, weather stations and pilots measured on those days. The thermal and cloud numbers are for forecasts a few hours ahead, the wind numbers come from autumn 2026. <a href="https://github.com/CloudbasePredictor/CloudbasePredictor/blob/master/docs/forecast-accuracy.md">All places, dates and numbers</a></p>
 </div></section>
 
 <section class="band" id="map"><div class="wrap">
