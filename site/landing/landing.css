@@ -42,8 +42,8 @@ p{margin:0}
 .brand{flex:none}
 @media (max-width:499px){.brand .name{display:none}.top .wrap{gap:8px}.tools{gap:4px}}
 @media (min-width:600px){.top .btn .long{display:inline}.top .btn .short{display:none}}
-@media (min-width:1040px){.top .sections{display:flex}.tools{margin-left:0}}
-@media (min-width:1040px) and (max-width:1199px){.top .sections{gap:16px}.top .btn .long{display:none}.top .btn .short{display:inline}}
+@media (min-width:1140px){.top .sections{display:flex}.tools{margin-left:0}}
+@media (min-width:1140px) and (max-width:1299px){.top .sections{gap:16px}.top .btn .long{display:none}.top .btn .short{display:inline}}
 
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:650;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--fg);white-space:nowrap}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
@@ -213,6 +213,12 @@ a.lens:hover{border-color:var(--accent)}
 .cards .lic{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:999px;background:var(--tint);color:var(--tint-fg);margin-bottom:10px}
 .cards p{font-size:.92rem;color:var(--muted)}
 @media (min-width:860px){.cards{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}.cards article{grid-column:span 2}.cards article:nth-last-child(-n+2){grid-column:span 3}}
+.accuracy{list-style:none;padding:0;margin:0}
+.accuracy li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.accuracy + .note{margin-top:20px}
+.accuracy .num{font-size:1.9rem;font-weight:750;line-height:1.2;letter-spacing:-.01em;color:var(--accent);margin-bottom:6px;font-variant-numeric:tabular-nums}
+@media (min-width:600px){.accuracy{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:860px){.accuracy{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 footer .wrap{padding-top:24px;padding-bottom:36px}
