@@ -31,6 +31,9 @@ Styles are in `site/landing/landing.css`, pictures in `site/landing/img/`. Every
 as `<name>-light.webp` and `<name>-dark.webp`; replacing a file with the same size keeps the page
 unchanged. Screenshots stay English in every language.
 
+Theme: the page follows the system. The button in the bar (`theme.js`) switches to the other theme and
+remembers it; a second click follows the system again.
+
 Language: one link, https://cloudbasepredictor.github.io/landing/, opens in the visitor's language.
 Without a remembered choice the English page goes to `ru/` or `de/` when that is the first of the
 browser languages with a page (English, or none of the three, stays here), keeping the `#hash`. The switcher in the bar

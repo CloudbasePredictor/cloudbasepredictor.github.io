@@ -30,6 +30,7 @@
 <meta name="twitter:image" content="{{site}}img/og.jpg">
 <meta name="twitter:image:alt" content="{{og_image_alt}}">
 <link rel="stylesheet" href="{{r}}landing.css">
+<script src="{{r}}theme.js"></script>
 <script>
 // Language: ?lang= (set by the switcher links) wins and is remembered. Only the English page at
 // /landing/ redirects, to the remembered choice or else to the first of the browser languages that
@@ -75,6 +76,7 @@
     <nav class="langs" aria-label="{{lang_label}}">
 {{switcher}}
     </nav>
+    <button class="theme" type="button"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="sun">{{theme_dark}}</span><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><span class="moon">{{theme_light}}</span></button>
     <a class="btn primary" href="https://cloudbasepredictor.github.io/CloudbasePredictor/"><span class="long">{{bar_open_long}}</span><span class="short">{{bar_open_short}}</span></a>
   </div>
 </div></header>

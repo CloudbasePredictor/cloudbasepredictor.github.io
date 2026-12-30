@@ -14,6 +14,8 @@
   "nav_map": "Karte",
   "nav_install": "Installieren",
   "lang_label": "Sprache",
+  "theme_dark": "Zum dunklen Design wechseln",
+  "theme_light": "Zum hellen Design wechseln",
   "bar_open_long": "Web-App öffnen",
   "bar_open_short": "Web-App",
   "open_web_app": "Web-App öffnen",

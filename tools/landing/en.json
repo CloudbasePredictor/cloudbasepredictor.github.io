@@ -14,6 +14,8 @@
   "nav_map": "Map",
   "nav_install": "Install",
   "lang_label": "Language",
+  "theme_dark": "Switch to the dark theme",
+  "theme_light": "Switch to the light theme",
   "bar_open_long": "Open web app",
   "bar_open_short": "Web app",
   "open_web_app": "Open the web app",
