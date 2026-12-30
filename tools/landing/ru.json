@@ -14,6 +14,8 @@
   "nav_map": "Карта",
   "nav_install": "Установка",
   "lang_label": "Язык",
+  "theme_dark": "Включить тёмную тему",
+  "theme_light": "Включить светлую тему",
   "bar_open_long": "Веб-версия",
   "bar_open_short": "Веб",
   "open_web_app": "Открыть веб-версию",

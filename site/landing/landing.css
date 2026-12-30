@@ -225,3 +225,17 @@ footer .wrap{padding-top:24px;padding-bottom:36px}
 footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
 footer a{color:inherit}
 footer small{display:block;margin-top:14px;font-size:.78rem;color:var(--muted)}
+
+/* The button for the theme: a sun in the light theme, a moon in the dark one. */
+.theme { position: relative; display: grid; flex: none; place-items: center; width: 40px; height: 40px; padding: 0;
+  border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.theme:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.theme:focus-visible { outline: 2px solid currentColor; }
+.theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.theme .moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  .theme .moon { display: block; }
+  .theme .sun { display: none; }
+}
+@media (max-width: 499px) { .theme { width: 34px; } }
