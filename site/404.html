@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found</title>
+<script>
+// The launch sites have moved with all their pages and files.
+const moved = /^\/launch-sites\/(.*)$/.exec(location.pathname);
+if (moved) location.replace("https://openlaunches.org/" + moved[1] + location.search + location.hash);
+</script>
+</head>
+<body>
+<h1>Page not found</h1>
+<p><a href="/landing/">Cloudbase Predictor</a></p>
+<p>The launch sites are now at <a href="https://openlaunches.org/">openlaunches.org</a>.</p>
+</body>
+</html>
