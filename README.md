@@ -8,6 +8,7 @@ The root site of https://cloudbasepredictor.github.io/: the landing page of [Clo
 |---|---|---|
 | `site/index.html` | `/` | Forwards to the web app |
 | `site/.well-known/assetlinks.json` | `/.well-known/assetlinks.json` | Android App Links |
+| `site/launch-sites/`, `site/404.html` | `/launch-sites/` and everything below | Forwards to the same page of https://openlaunches.org/, where the launch sites are now |
 | `site/landing/` | `/landing/` | Landing page: English at `/landing/`, Russian at `/landing/ru/`, German at `/landing/de/` |
 | `tools/landing/` | not served | Template and texts the landing pages are built from |
 

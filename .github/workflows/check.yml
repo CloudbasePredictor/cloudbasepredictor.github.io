@@ -21,6 +21,6 @@ jobs:
       - name: Validate the HTML
         run: >-
           npx --yes html-validate@9.7.2 -c tools/landing/.htmlvalidate.json
-          site/index.html site/landing/index.html site/landing/ru/index.html site/landing/de/index.html
+          site/index.html site/404.html site/launch-sites/index.html site/landing/index.html site/landing/ru/index.html site/landing/de/index.html
       - name: Check the App Links file
         run: jq -e '.[0].target.package_name == "com.cloudbasepredictor"' site/.well-known/assetlinks.json
